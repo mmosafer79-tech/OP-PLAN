@@ -162,7 +162,7 @@ select.fill{border:none;border-bottom:1px solid var(--border-strong);background:
      bereits in der Datenbank, bevor hier irgendetwas geöffnet wird. -->
 <div id="versandOverlay" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(10,34,64,.55);align-items:center;justify-content:center;padding:2rem">
   <div style="background:#fff;border-radius:12px;padding:1.5rem;width:min(430px,92vw);box-shadow:0 12px 46px rgba(0,0,0,.32)">
-    <h2 style="font-size:16px;color:var(--navy);margin-bottom:.4rem">Bogen gespeichert ✓</h2>
+    <h2 style="font-size:16px;color:var(--navy);margin-bottom:.4rem">Bogen gespeichert ✓ <span style="font-size:10px;font-weight:400;color:var(--muted)">Stand 29.11.-c</span></h2>
     <p id="versandInfo" style="font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:1.1rem"></p>
     <p style="font-size:12.5px;line-height:1.55;margin-bottom:1rem">
       Für den Versand ans ZBM: <b>zuerst</b> die verschlüsselte Word-Datei sichern, <b>dann</b> den Mail-Entwurf öffnen und die Datei dort anhängen. Das ZBM-Passwort liegt separat vor.
@@ -1163,7 +1163,11 @@ async function sichereBogenDatei(blob, dateiname, ordner){
     }
     const gespeichert = await fileHandle.getFile();
     if(gespeichert.size !== blob.size) throw new Error('Die Datei im Ordner ist unvollständig ('+gespeichert.size+' statt '+blob.size+' Byte).');
-    return { ok:true, grund:'', name: ordner.handle.name };
+    // Gegenprobe: Datei muss beim Auflisten des Ordners wirklich auftauchen.
+    let anzahl = 0, gefunden = false;
+    for await (const [n] of ordner.handle.entries()){ anzahl++; if(n === dateiname) gefunden = true; }
+    if(!gefunden) throw new Error('Die Datei taucht beim Auflisten des Ordners nicht auf.');
+    return { ok:true, grund:'', name: ordner.handle.name, datei: dateiname, anzahl, groesse: gespeichert.size };
   }catch(err){
     console.warn('Ablage im Ordner fehlgeschlagen, Fallback-Download:', err);
     // Ordner gelöscht/umbenannt/verschoben -> gemerkten Handle verwerfen,
@@ -1229,9 +1233,7 @@ async function wordSichern(){
   const res = await sichereBogenDatei(blob, dateiname, ordner);
   if(res.ok){
     setState('Verschlüsselte Word-Datei in Ordner „'+res.name+'" gesichert ✓');
-    if(!/anmeldung/i.test(res.name)){
-      alert('Gesichert im Ordner „'+res.name+'".\n\nFalls das NICHT der Ordner „OP-Anmeldungen Traunstein" ist: im Fenster auf „📁 Ordner wechseln" klicken und den richtigen Ordner wählen.');
-    }
+    alert('Datei gesichert ✓\n\nDatei:  '+res.datei+'\nOrdner: '+res.name+'\n('+res.anzahl+' Dateien im Ordner, '+Math.round(res.groesse/1024)+' KB)\n\nIst das nicht der gewünschte Ordner (z. B. „OP ANMELDUNGEN TS"), im Fenster „📁 Ordner wechseln" klicken.');
   } else {
     setState('⚠ Datei liegt im Downloads-Ordner, NICHT in „OP-Anmeldungen Traunstein"');
     alert('Die verschlüsselte Word-Datei wurde NICHT im Ordner „OP-Anmeldungen Traunstein" abgelegt, sondern als normaler Download gespeichert (Downloads-Ordner des Browsers).\n\nGrund: '+res.grund+'\n\nBitte die Datei von dort in den Ordner verschieben.');
