@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anmeldebogen · Skoliosenchirurgie (Entwurf)</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a2240">
+<style>
+/* ============================================================
+   ANMELDEBOGEN SKOLIOSENCHIRURGIE — ENTWURF 1
+   Vorlage: KSOB-Formular „CHSK_Anforderung" (Skoliosenchirurgie).
+   Layout bewusst 1:1 wie das Papierformular (Tabellen mit Rahmen),
+   alle ☐ sind anklickbar, alle Linien/Kästen sind Eingabefelder.
+   ============================================================ */
+:root{
+  --navy:#0a2240; --navy-light:#2a5080; --gold:#c9a84c;
+  --bg:#eef1f5; --line:#000; --muted:#5a7090; --focus:#eaf2ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,'Segoe UI',sans-serif;background:var(--bg);color:#000;font-size:11px;line-height:1.3}
+
+/* ---------- Toolbar (nur Bildschirm) ---------- */
+.toolbar{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:9px 18px;box-shadow:0 2px 8px rgba(10,34,64,.25)}
+.toolbar .t-title{font-size:14px;font-weight:600}
+.toolbar .badge{font-size:10px;font-weight:700;letter-spacing:.08em;background:var(--gold);color:var(--navy);padding:2px 7px;border-radius:10px}
+.toolbar .spacer{flex:1}
+.toolbar a,.toolbar button{font:500 12px 'Segoe UI',system-ui,Arial,sans-serif;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);color:#fff;padding:7px 13px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.toolbar button:hover,.toolbar a:hover{background:rgba(255,255,255,.2)}
+.toolbar button.gold{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:600}
+.toolbar button.gold:hover{background:#e8c97a}
+.hinweis{max-width:210mm;margin:12px auto 0;padding:7px 12px;font:12px/1.45 'Segoe UI',system-ui,Arial,sans-serif;color:#8a6d1a;background:#fff8e6;border:1px solid #f0e0a8;border-radius:6px}
+
+/* ---------- Blatt ---------- */
+.sheet-wrap{padding:14px 12px 60px;overflow-x:auto}
+.sheet{background:#fff;width:210mm;min-width:760px;margin:0 auto;padding:10mm 11mm 9mm;box-shadow:0 3px 18px rgba(10,34,64,.14)}
+
+/* Kopf */
+.head{display:grid;grid-template-columns:52mm 1fr 58mm;align-items:center;gap:6mm;margin-bottom:1.5mm}
+.head img{width:46mm;height:auto;display:block}
+.head h1{font-size:17px;font-weight:700;letter-spacing:.01em}
+.opv{border:1px solid var(--line);padding:2mm 3mm;display:grid;grid-template-columns:auto 1fr;gap:1mm 3mm;align-items:end;font-size:10.5px}
+.opv input{border:none;border-bottom:1px solid var(--line)}
+
+.sec{font-size:11.5px;font-weight:700;margin:2mm 0 .6mm}
+
+/* ---------- Tabellen ---------- */
+table.g{width:100%;border-collapse:collapse;table-layout:fixed}
+table.g td{border:1px solid var(--line);padding:1mm 2mm;vertical-align:top;font-size:10.5px}
+table.g td.mid{vertical-align:middle}
+table.g td.ctr{text-align:center}
+table.g td.h{height:9.5mm}
+table.g td.tall{height:15mm}
+.lb{font-weight:700;display:block;margin-bottom:.5mm}
+.lb.n{font-weight:400}
+
+/* Eingabefelder: auf Papier unsichtbare Ränder, am Bildschirm dezent markiert */
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],textarea{
+  font:inherit;color:#000;background:transparent;border:none;border-bottom:1px dotted #9aa8bd;
+  padding:1px 2px;min-width:0;border-radius:0}
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+td > input.w,td > textarea{width:100%;display:block}
+input:focus,textarea:focus{outline:none;border-bottom:1px solid var(--navy);background:var(--focus)}
+textarea{resize:none;overflow:hidden;display:block;width:100%;border:none;line-height:1.35;font-size:10.5px}
+input.s{width:13mm;text-align:center}
+input.m{width:30mm}
+input.l{width:44mm}
+input.xl{width:70mm}
+input.date{width:31mm}
+
+/* Kästchen (☐ / ☒) */
+.cbx{display:inline-flex;align-items:center;gap:1.6mm;cursor:pointer;user-select:none;white-space:nowrap;vertical-align:middle;margin-right:3mm}
+.cbx:last-child{margin-right:0}
+.cbx input{position:absolute;opacity:0;width:0;height:0}
+.cbx .mark{width:3.1mm;height:3.1mm;border:1.2px solid #000;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:3mm;line-height:1;font-weight:700}
+.cbx input:checked + .mark::after{content:"✕"}
+.cbx input:focus-visible + .mark{outline:2px solid var(--navy);outline-offset:1px}
+.cbx:hover .mark{background:var(--focus)}
+.cbx.rot .mark{border-color:#c62828}   .cbx.rot input:checked + .mark{background:#c62828;color:#fff}
+.cbx.gelb .mark{border-color:#e0a800}  .cbx.gelb input:checked + .mark{background:#ffd23f;color:#000}
+.cbx.gruen .mark{border-color:#2e7d32} .cbx.gruen input:checked + .mark{background:#2e7d32;color:#fff}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:1mm 0}
+.row.sb{justify-content:space-between}
+.sp{display:inline-block;width:4mm}
+.ml{margin-left:3mm}
+
+/* Fuß */
+.foot{margin-top:4mm;break-inside:avoid}
+.foot .fields{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm;margin-bottom:1mm}
+.foot .fields .f{display:flex;align-items:baseline;gap:2mm;font-size:10px}
+.foot .fields input{flex:1}
+.sig{border-bottom:1px solid var(--line);height:8mm;width:92mm}
+.sig-lbl{font-size:9px;margin-top:.8mm}
+
+/* ---------- Druck ---------- */
+@media print{
+  @page{size:A4;margin:6mm 9mm}
+  body{background:#fff}
+  .toolbar,.hinweis{display:none !important}
+  .sheet-wrap{padding:0;overflow:visible}
+  .sheet{box-shadow:none;width:auto;min-width:0;margin:0;padding:0;zoom:.96}
+  input,textarea{line-height:1.15}
+  input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],textarea{border-bottom:none;background:none}
+  .opv input,input.s,input.m,input.l,#o_operateur,#r_ab,#f_arzt,#f_tel{border-bottom:1px solid #000}
+  .sig{border-bottom:1px solid #000}
+  input::placeholder,textarea::placeholder{color:transparent}
+  input[type=date].empty::-webkit-datetime-edit{opacity:0}
+  input[type=date]::-webkit-calendar-picker-indicator{display:none}
+  table.g tr{break-inside:avoid}
+  .cbx:hover .mark{background:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOOLBAR ============ -->
+<div class="toolbar">
+  <span class="t-title">Anmeldebogen Skoliosenchirurgie</span>
+  <span class="badge">ENTWURF 1</span>
+  <span class="spacer"></span>
+  <a href="index.html" title="Zurück zum OP-Plan">← OP-Plan</a>
+  <a href="anmeldebogen.html" title="Bisheriger Anmeldebogen Wirbelsäulenchirurgie">Bisheriger Bogen</a>
+  <button onclick="neuerBogen()" title="Alle Felder leeren">＋ Neu</button>
+  <button class="gold" onclick="window.print()" title="Drucken / als PDF speichern">🖨 Drucken / PDF</button>
+</div>
+<div class="hinweis">
+  <b>Entwurf:</b> Layout und Felder entsprechen dem KSOB-Formular „Skoliosenchirurgie". Alle Kästchen sind anklickbar,
+  Einträge bleiben nur in diesem Browserfenster — <b>noch keine Speicherung</b> in der Datenbank und keine Verknüpfung mit dem OP-Plan.
+  Sichern über „Drucken / PDF".
+</div>
+
+<div class="sheet-wrap">
+<form id="bogen" class="sheet" autocomplete="off" onsubmit="return false">
+
+  <!-- ===== KOPF ===== -->
+  <div class="head">
+    <img src="icons/ksob-logo.png" alt="Kliniken Südostbayern">
+    <h1>Skoliosenchirurgie</h1>
+    <div class="opv">
+      <span>OPV</span>            <input type="text" id="opv">
+      <span>Aufnahme /<br>OP am</span><input type="date" id="kopf_opam" class="date">
+    </div>
+  </div>
+
+  <!-- ===== PATIENTENDATEN ===== -->
+  <div class="sec">Patientendaten</div>
+  <table class="g">
+    <colgroup><col style="width:55%"><col style="width:45%"></colgroup>
+    <tr>
+      <td class="h"><span class="lb">Name,Vorname</span><input type="text" class="w" id="p_name"></td>
+      <td class="h"><span class="lb">Geburtsdatum</span><input type="date" class="date" id="p_gebdat"></td>
+    </tr>
+    <tr>
+      <td class="mid"><span class="lb" style="display:inline">Geschlecht</span>
+        <span class="sp"></span>
+        <label class="cbx"><input type="checkbox" id="p_w" data-grp="geschl"><span class="mark"></span>weiblich</label>
+        <label class="cbx"><input type="checkbox" id="p_m" data-grp="geschl"><span class="mark"></span>männlich</label></td>
+      <td class="mid"><span class="lb" style="display:inline">PLZ /Ort</span> <input type="text" id="p_ort" style="width:62%"></td>
+    </tr>
+    <tr>
+      <td class="mid"><span class="lb" style="display:inline">Tel. Patient</span> <span class="lb n" style="display:inline">mobil:</span> <input type="tel" id="p_mobil" class="l"></td>
+      <td rowspan="2"><span class="lb">E-Mail Patient</span><input type="email" class="w" id="p_mail"></td>
+    </tr>
+    <tr>
+      <td class="mid ctr" style="text-align:left;padding-left:12mm"><span class="lb n" style="display:inline">Festnetz :</span> <input type="tel" id="p_fest" class="l"></td>
+    </tr>
+  </table>
+
+  <!-- ===== AUFNAHME & PLANUNG ===== -->
+  <div class="sec">Aufnahme &amp; Planung</div>
+  <table class="g">
+    <colgroup><col style="width:24%"><col style="width:22%"><col style="width:26%"><col style="width:28%"></colgroup>
+    <tr>
+      <td colspan="2" class="mid" style="height:13mm">
+        <div class="row" style="margin-bottom:1.5mm">
+          <label class="cbx"><input type="checkbox" id="a_stat" data-grp="aufn"><span class="mark"></span>stationär</label>
+          <label class="cbx"><input type="checkbox" id="a_amb" data-grp="aufn"><span class="mark"></span>ambulant</label>
+          <label class="cbx"><input type="checkbox" id="a_br" data-grp="aufn"><span class="mark"></span>Behandlungsraum</label>
+        </div>
+        <label class="cbx"><input type="checkbox" id="a_begl"><span class="mark"></span>mit Begleitperson</label>
+      </td>
+      <td class="mid ctr"><label class="cbx"><input type="checkbox" id="a_icu"><span class="mark"></span>ICU post OP</label></td>
+      <td class="mid">Verweildauer ca.: <input type="number" min="0" id="a_vwd" class="s"> d</td>
+    </tr>
+    <tr>
+      <td class="mid ctr" style="height:8.5mm"><label class="cbx"><input type="checkbox" id="a_optag" data-grp="aufnzeit"><span class="mark"></span>am OP -Tag</label></td>
+      <td class="mid ctr"><label class="cbx"><input type="checkbox" id="a_1tag" data-grp="aufnzeit"><span class="mark"></span>1 Tag vor OP</label></td>
+      <td class="mid ctr"><input type="number" min="0" id="a_tage" class="s" data-cb="a_tagecb"><label class="cbx" style="margin-left:1mm"><input type="checkbox" id="a_tagecb" data-grp="aufnzeit"><span class="mark"></span>Tage vor OP</label></td>
+      <td rowspan="4" style="padding-top:1.5mm">
+        <span class="lb n" style="margin-bottom:1.5mm">Rehabilitation</span>
+        <div style="margin-bottom:1.5mm">
+          <label class="cbx"><input type="checkbox" id="r_keine" data-excl="r_ahb r_6w"><span class="mark"></span>keine</label>
+          <label class="cbx ml"><input type="checkbox" id="r_ahb" data-excl="r_keine"><span class="mark"></span>AHB</label>
+        </div>
+        <div style="margin-bottom:6mm"><label class="cbx"><input type="checkbox" id="r_6w" data-excl="r_keine"><span class="mark"></span>6 Wochen nach OP</label></div>
+        <div style="margin-bottom:5mm">Reha planen ab <input type="date" id="r_ab" class="date"></div>
+        <div><input type="number" min="0" id="r_wochen" class="s"> Wochen nach OP</div>
+      </td>
+    </tr>
+    <tr>
+      <td style="height:10.5mm"><span class="lb n">Aufnahmedatum</span><input type="date" class="date" id="a_datum"></td>
+      <td><span class="lb n">OP-Datum</span><input type="date" class="date" id="a_opdatum"></td>
+      <td><span class="lb n">OP innerhalb</span><input type="text" class="w" id="a_innerhalb"></td>
+    </tr>
+    <tr>
+      <td class="mid" style="height:8.5mm"><label class="cbx"><input type="checkbox" id="a_pkv"><span class="mark"></span>Privatversicherung</label></td>
+      <td class="mid ctr">
+        <label class="cbx"><input type="checkbox" id="a_1b" data-grp="bett"><span class="mark"></span>1 Bett</label>
+        <label class="cbx"><input type="checkbox" id="a_2b" data-grp="bett"><span class="mark"></span>2 Bett</label>
+      </td>
+      <td class="mid"><label class="cbx"><input type="checkbox" id="a_wla"><span class="mark"></span>Wahlleistung Arzt</label></td>
+    </tr>
+    <tr>
+      <td colspan="3" class="mid" style="height:7.5mm">Kategorie Nebenerkrankung
+        <span class="sp"></span>
+        <label class="cbx rot"><input type="checkbox" id="nk_rot" data-grp="nk"><span class="mark"></span>rot</label>
+        <label class="cbx gelb"><input type="checkbox" id="nk_gelb" data-grp="nk"><span class="mark"></span>gelb</label>
+        <label class="cbx gruen"><input type="checkbox" id="nk_gruen" data-grp="nk"><span class="mark"></span>grün</label>
+      </td>
+    </tr>
+  </table>
+
+  <!-- ===== OP / EINGRIFF / UNTERSUCHUNG ===== -->
+  <div class="sec">OP / Eingriff / Untersuchung</div>
+  <table class="g">
+    <tr><td style="height:9.5mm"><span class="lb n">Diagnose</span><textarea id="o_diagnose" rows="1"></textarea></td></tr>
+    <tr><td style="height:10.5mm"><span class="lb n">1. Operation / Untersuchung</span><textarea id="o_op1" rows="1"></textarea></td></tr>
+    <tr><td style="height:10.5mm"><span class="lb n">2. Operation / Untersuchung</span><textarea id="o_op2" rows="1"></textarea></td></tr>
+    <tr><td class="mid" style="height:7.5mm">
+      <span class="row">
+        <span>SNZ:<input type="number" min="0" id="o_snz" class="m" placeholder="min" style="margin-left:1mm"></span>
+        <span class="sp"></span>
+        <span>Seite:
+          <label class="cbx" style="margin-left:1.5mm"><input type="checkbox" id="o_re" data-grp="seite"><span class="mark"></span>rechts</label>
+          <label class="cbx"><input type="checkbox" id="o_li" data-grp="seite"><span class="mark"></span>links</label>
+        </span>
+        <span class="sp"></span>
+        <span style="flex:1;display:flex;align-items:baseline;gap:1mm">Operateur:<input type="text" id="o_operateur" style="flex:1"></span>
+      </span>
+    </td></tr>
+    <tr><td class="mid" style="height:6.5mm">
+      <div class="row">
+        <b style="margin-right:3mm">Lagerung:</b>
+        <label class="cbx"><input type="checkbox" id="l_bauch" data-grp="lag"><span class="mark"></span>Bauchlage</label>
+        <label class="cbx"><input type="checkbox" id="l_rueck" data-grp="lag"><span class="mark"></span>Rücken</label>
+        <label class="cbx"><input type="checkbox" id="l_sre" data-grp="lag"><span class="mark"></span>Seitenlage re</label>
+        <label class="cbx"><input type="checkbox" id="l_sli" data-grp="lag"><span class="mark"></span>Seitenlage li</label>
+        <label class="cbx"><input type="checkbox" id="l_cell"><span class="mark"></span>Cell-Saver</label>
+        <label class="cbx"><input type="checkbox" id="l_ionm"><span class="mark"></span>IONM erforderlich</label>
+        <label class="cbx"><input type="checkbox" id="l_ss"><span class="mark"></span>Single Shot</label>
+      </div>
+    </td></tr>
+  </table>
+
+  <!-- ===== DIAGNOSTIK ===== -->
+  <div class="sec">Diagnostik</div>
+  <table class="g">
+    <colgroup><col style="width:14%"><col style="width:64%"><col style="width:22%"></colgroup>
+    <tr>
+      <td class="mid ctr" style="height:6.5mm">Röntgen</td>
+      <td class="mid ctr">
+        <label class="cbx"><input type="checkbox" id="d_hws"><span class="mark"></span>HWS</label>
+        <label class="cbx"><input type="checkbox" id="d_lws"><span class="mark"></span>LWS</label>
+        <label class="cbx"><input type="checkbox" id="d_pan"><span class="mark"></span>PAN (Ganzwirbelsäule)</label>
+        <label class="cbx"><input type="checkbox" id="d_bend"><span class="mark"></span>Bending</label>
+      </td>
+      <td class="mid ctr"><label class="cbx"><input type="checkbox" id="d_rx_itn"><span class="mark"></span>Röntgen in ITN</label></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td class="mid ctr" style="height:6.5mm">
+        <label class="cbx"><input type="checkbox" id="d_funk"><span class="mark"></span>Funktionsaufnahme</label>
+        <label class="cbx"><input type="checkbox" id="d_trak"><span class="mark"></span>Traktionsaufnahme</label>
+        <span class="cbx"><input type="text" id="d_rx_frei" class="m" data-cb="d_rx_freicb"><label class="cbx" style="margin:0 0 0 1mm"><input type="checkbox" id="d_rx_freicb"><span class="mark"></span></label></span>
+      </td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="mid ctr" style="height:6.5mm">CT</td>
+      <td class="mid ctr">
+        <span class="cbx"><input type="text" id="d_ct_frei" class="m" data-cb="d_ct_freicb"><label class="cbx" style="margin:0 0 0 1mm"><input type="checkbox" id="d_ct_freicb"><span class="mark"></span></label></span>
+        <label class="cbx"><input type="checkbox" id="d_ct_nav"><span class="mark"></span>CT Navigation WS</label>
+      </td>
+      <td class="mid ctr"><label class="cbx"><input type="checkbox" id="d_ct_itn"><span class="mark"></span>CT in ITN</label></td>
+    </tr>
+    <tr>
+      <td class="mid ctr" style="height:6.5mm">MRT</td>
+      <td class="mid ctr">
+        <label class="cbx"><input type="checkbox" id="d_mrt_nav"><span class="mark"></span>MRT Navigation Kopf</label>
+        <label class="cbx"><input type="checkbox" id="d_mrt_fkt"><span class="mark"></span>MRT funktionell</label>
+        <span class="cbx">MRT <input type="text" id="d_mrt_frei" class="s" data-cb="d_mrt_freicb" style="margin:0 1mm"><label class="cbx" style="margin:0"><input type="checkbox" id="d_mrt_freicb"><span class="mark"></span></label></span>
+      </td>
+      <td class="mid ctr"><label class="cbx"><input type="checkbox" id="d_mrt_itn"><span class="mark"></span>MRT in ITN</label></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td class="mid ctr" style="height:6.5mm">
+        <label class="cbx"><input type="checkbox" id="d_myelo"><span class="mark"></span>Myelographie</label>
+        <label class="cbx"><input type="checkbox" id="d_infil"><span class="mark"></span>diagn. Infiltration</label>
+      </td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="mid ctr" style="height:6.5mm">Labor</td>
+      <td class="mid ctr">
+        <label class="cbx"><input type="checkbox" id="d_bg"><span class="mark"></span>BG inkl AK</label>
+        <span class="cbx">EK <input type="number" min="0" id="d_ek" class="s" data-cb="d_ekcb" style="margin:0 1mm"><label class="cbx" style="margin:0"><input type="checkbox" id="d_ekcb"><span class="mark"></span></label></span>
+        <label class="cbx"><input type="checkbox" id="d_crp"><span class="mark"></span>Stand. inkl CRP</label>
+        <span class="cbx"><input type="text" id="d_lab_frei" class="m" data-cb="d_lab_freicb"><label class="cbx" style="margin:0 0 0 1mm"><input type="checkbox" id="d_lab_freicb"><span class="mark"></span></label></span>
+      </td>
+      <td class="mid ctr"><label class="cbx"><input type="checkbox" id="d_lab_sed"><span class="mark"></span>Labor in Sedierung</label></td>
+    </tr>
+  </table>
+
+  <!-- ===== MEDIKAMENTE / ALLERGIEN ===== -->
+  <div class="sec">Medikamente / Allergien</div>
+  <table class="g">
+    <colgroup><col style="width:38%"><col style="width:62%"></colgroup>
+    <tr>
+      <td class="mid ctr" style="height:6.5mm"><label class="cbx"><input type="checkbox" id="m_keine"><span class="mark"></span>Pat nimmt keine Medikamente</label></td>
+      <td rowspan="2"><span class="lb n">Allergien</span><textarea id="m_allergien" rows="2"></textarea></td>
+    </tr>
+    <tr>
+      <td class="mid ctr" style="height:6.5mm">ASS absetzen
+        <span class="sp"></span>
+        <label class="cbx"><input type="checkbox" id="m_ass_j" data-grp="ass"><span class="mark"></span>ja</label>
+        <label class="cbx"><input type="checkbox" id="m_ass_n" data-grp="ass"><span class="mark"></span>nein</label></td>
+    </tr>
+    <tr>
+      <td class="mid ctr" style="height:6.5mm">Metformin abs.
+        <span class="sp"></span>
+        <label class="cbx"><input type="checkbox" id="m_met_j" data-grp="met"><span class="mark"></span>ja</label>
+        <label class="cbx"><input type="checkbox" id="m_met_n" data-grp="met"><span class="mark"></span>nein</label></td>
+      <td class="mid ctr">Herzschrittmacher
+        <span class="sp"></span>
+        <label class="cbx"><input type="checkbox" id="m_sm"><span class="mark"></span>SM-Kontrolle</label>
+        <label class="cbx"><input type="checkbox" id="m_kard"><span class="mark"></span>Kard.-Abklärung</label></td>
+    </tr>
+    <tr>
+      <td class="mid ctr" style="height:6.5mm">GLP-1 absetzen
+        <span class="sp"></span>
+        <label class="cbx"><input type="checkbox" id="m_glp_j" data-grp="glp"><span class="mark"></span>ja</label>
+        <label class="cbx"><input type="checkbox" id="m_glp_n" data-grp="glp"><span class="mark"></span>nein</label></td>
+      <td class="mid ctr">präoperatives abführen
+        <span class="sp"></span>
+        <label class="cbx"><input type="checkbox" id="m_abf_stat" data-grp="abf"><span class="mark"></span>stationär</label>
+        <label class="cbx"><input type="checkbox" id="m_abf_zh" data-grp="abf"><span class="mark"></span>zuhause</label></td>
+    </tr>
+    <tr>
+      <td class="mid ctr" style="height:6.5mm">OAK absetzen
+        <span class="sp"></span>
+        <label class="cbx"><input type="checkbox" id="m_oak_j" data-grp="oak"><span class="mark"></span>ja</label>
+        <label class="cbx"><input type="checkbox" id="m_oak_n" data-grp="oak"><span class="mark"></span>nein</label></td>
+      <td rowspan="2"><span class="lb n">Medikamente/sonstiges</span><textarea id="m_sonst" rows="2"></textarea></td>
+    </tr>
+    <tr>
+      <td class="mid ctr" style="height:6.5mm">Marcumar
+        <span class="sp"></span>
+        <label class="cbx"><input type="checkbox" id="m_marc_br"><span class="mark"></span>Bridging</label></td>
+    </tr>
+  </table>
+
+  <!-- ===== FUSS ===== -->
+  <div class="foot">
+    <div class="fields">
+      <div class="f">Name (Druckschrift): <input type="text" id="f_arzt" value="Dr. med. Mostafa Mosafer"></div>
+      <div class="f">Tel. / WLAN: <input type="text" id="f_tel"></div>
+    </div>
+    <div class="sig"></div>
+    <div class="sig-lbl">Anordnender Arzt (Druckschrift Unterschrift, WLAN für Rückfragen)</div>
+  </div>
+
+</form>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const form = $('bogen');
+
+/* Kästchen mit Gruppenlogik:
+   data-grp  = nur eines je Gruppe (wie Radiobutton, aber durch erneutes Klicken abwählbar — wie auf Papier)
+   data-excl = beim Ankreuzen diese Kästchen-IDs abwählen (z. B. „keine" schließt „AHB" aus)
+   data-cb   = (an einem Eingabefeld) das zugehörige Kästchen automatisch an-/abhaken */
+form.addEventListener('change', e => {
+  const t = e.target;
+  if (t.type !== 'checkbox') return;
+  if (t.checked) {
+    if (t.dataset.grp) form.querySelectorAll(`input[type=checkbox][data-grp="${t.dataset.grp}"]`)
+      .forEach(o => { if (o !== t) setCb(o, false); });
+    if (t.dataset.excl) t.dataset.excl.split(' ').forEach(id => { const o = $(id); if (o) setCb(o, false); });
+  } else {
+    clearCompanion(t);
+  }
+});
+function setCb(box, on) { box.checked = on; if (!on) clearCompanion(box); }
+/* Abgewähltes Kästchen mit Freitext/Zahl daneben („__ Tage vor OP"): Wert mitlöschen,
+   sonst steht auf dem Ausdruck eine Zahl ohne gesetztes Kreuz. */
+function clearCompanion(box) {
+  form.querySelectorAll(`[data-cb="${box.id}"]`).forEach(i => { i.value = ''; });
+}
+form.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.cb) {
+    const box = $(t.dataset.cb), on = t.value.trim() !== '';
+    box.checked = on;
+    if (on) box.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  if (t.tagName === 'TEXTAREA') grow(t);
+  if (t.type === 'date') t.classList.toggle('empty', !t.value);
+});
+function grow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+function initFelder() {
+  form.querySelectorAll('input[type=date]').forEach(i => i.classList.toggle('empty', !i.value));
+  form.querySelectorAll('textarea').forEach(grow);
+}
+
+/* Alle Werte als flaches Objekt (Basis für die spätere Datenbank-Anbindung). */
+function collect() {
+  const o = {};
+  form.querySelectorAll('input[id],textarea[id],select[id]').forEach(el => {
+    o[el.id] = el.type === 'checkbox' ? el.checked : el.value.trim();
+  });
+  return o;
+}
+
+function neuerBogen() {
+  if (!confirm('Alle Felder leeren? Nicht gedruckte Eingaben gehen verloren.')) return;
+  form.reset();
+  initFelder();
+}
+
+initFelder();
+</script>
+</body>
+</html>
