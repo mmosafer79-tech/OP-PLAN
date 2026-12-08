@@ -410,6 +410,11 @@ form.addEventListener('input', e => {
   if (t.tagName === 'TEXTAREA') grow(t);
   if (t.type === 'date') t.classList.toggle('empty', !t.value);
 });
+/* Datumsfelder: Kalender-Leiste öffnet sich bei Klick irgendwo ins Feld (nicht nur auf das kleine Symbol). */
+form.addEventListener('click', e => {
+  const t = e.target;
+  if (t.type === 'date' && typeof t.showPicker === 'function') { try { t.showPicker(); } catch (_) {} }
+});
 function grow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
 function initFelder() {
   form.querySelectorAll('input[type=date]').forEach(i => i.classList.toggle('empty', !i.value));
