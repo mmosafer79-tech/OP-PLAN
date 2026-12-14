@@ -86,8 +86,9 @@ i.oth{font-style:normal;font-size:8px;color:var(--mut)}
 .cols2 .rowl{grid-template-columns:22mm 1fr}
 
 /* Diagnostik-Matrix */
-.mx{display:grid;grid-template-columns:16mm 1fr 25mm;column-gap:3mm}
+.mx{display:grid;grid-template-columns:16mm 1fr 34mm;column-gap:3mm}
 .mx > div{padding:.7mm 0;border-top:1px solid var(--rule);display:flex;align-items:center;flex-wrap:wrap;gap:.6mm 4.5mm}
+.mx > .nk{grid-column:3;grid-row:2 / span 5;border-top:1px solid var(--rule);border-left:1px solid var(--rule);justify-content:center;padding-left:2mm}
 .mx > .h{border-top:none;font-size:7.6px;color:var(--mut);padding:0 0 .4mm;text-transform:uppercase;letter-spacing:.05em}
 .mx > .k{font-size:8.5px;font-weight:700;color:var(--navy)}
 
@@ -208,9 +209,8 @@ i.oth{font-style:normal;font-size:8px;color:var(--mut)}
         <label class="cbx"><input type="checkbox" id="a_begl"><span class="mark"></span>mit Begleitperson</label>
       </div>
       <div class="g c6" style="margin-top:2mm;gap:0 4mm">
-        <div class="f s2"><span class="lbl">Aufnahmedatum</span><input type="date" id="a_datum"></div>
-        <div class="f s2"><span class="lbl">OP-Datum</span><input type="date" id="a_opdatum"></div>
-        <div class="f s2"><span class="lbl">OP innerhalb</span><input type="text" id="a_innerhalb"></div>
+        <div class="f s3"><span class="lbl">Aufnahmedatum</span><input type="date" id="a_datum"></div>
+        <div class="f s3"><span class="lbl">OP-Datum</span><input type="date" id="a_opdatum"></div>
       </div>
     </div>
     <div>
@@ -242,7 +242,7 @@ i.oth{font-style:normal;font-size:8px;color:var(--mut)}
   <!-- 4 DIAGNOSTIK -->
   <div class="band"><span class="no">4</span>Diagnostik</div>
   <div class="mx">
-    <div class="h"></div><div class="h">anfordern</div><div class="h">ITN / Sedierung</div>
+    <div class="h"></div><div class="h">anfordern</div><div class="h">Narkoseabklärung</div>
     <div class="k">Röntgen</div>
     <div>
       <label class="cbx"><input type="checkbox" id="d_hws"><span class="mark"></span>HWS</label>
@@ -253,27 +253,23 @@ i.oth{font-style:normal;font-size:8px;color:var(--mut)}
       <label class="cbx"><input type="checkbox" id="d_trak"><span class="mark"></span>Traktion</label>
       <span class="inl"><i class="oth">weitere</i><input type="text" id="d_rx_frei" class="m" style="width:18mm" data-cb="d_rx_freicb"><label class="cbx"><input type="checkbox" id="d_rx_freicb"><span class="mark"></span></label></span>
     </div>
-    <div><label class="cbx"><input type="checkbox" id="d_rx_itn"><span class="mark"></span>in ITN</label></div>
     <div class="k">CT</div>
     <div>
       <label class="cbx"><input type="checkbox" id="d_ct_hws"><span class="mark"></span>HWS</label>
       <label class="cbx"><input type="checkbox" id="d_ct_bws"><span class="mark"></span>BWS</label>
       <label class="cbx"><input type="checkbox" id="d_ct_lws"><span class="mark"></span>LWS</label>
     </div>
-    <div><label class="cbx"><input type="checkbox" id="d_ct_itn"><span class="mark"></span>in ITN</label></div>
     <div class="k">MRT</div>
     <div>
       <label class="cbx"><input type="checkbox" id="d_mrt_hws"><span class="mark"></span>HWS</label>
       <label class="cbx"><input type="checkbox" id="d_mrt_bws"><span class="mark"></span>BWS</label>
       <label class="cbx"><input type="checkbox" id="d_mrt_lws"><span class="mark"></span>LWS</label>
     </div>
-    <div><label class="cbx"><input type="checkbox" id="d_mrt_itn"><span class="mark"></span>in ITN</label></div>
     <div class="k">Weitere</div>
     <div>
       <label class="cbx"><input type="checkbox" id="d_myelo"><span class="mark"></span>Myelographie</label>
       <label class="cbx"><input type="checkbox" id="d_infil"><span class="mark"></span>diagn. Infiltration</label>
     </div>
-    <div></div>
     <div class="k">Labor</div>
     <div>
       <label class="cbx"><input type="checkbox" id="d_bg"><span class="mark"></span>BG inkl. AK</label>
@@ -281,7 +277,9 @@ i.oth{font-style:normal;font-size:8px;color:var(--mut)}
       <label class="cbx"><input type="checkbox" id="d_crp"><span class="mark"></span>Standard inkl. CRP</label>
       <span class="inl"><i class="oth">weitere</i><input type="text" id="d_lab_frei" class="m" style="width:18mm" data-cb="d_lab_freicb"><label class="cbx"><input type="checkbox" id="d_lab_freicb"><span class="mark"></span></label></span>
     </div>
-    <div><label class="cbx"><input type="checkbox" id="d_lab_sed"><span class="mark"></span>in Sedierung</label></div>
+    <div class="nk">
+      <label class="cbx"><input type="checkbox" id="d_narkose_std"><span class="mark"></span>nach Standard</label>
+    </div>
   </div>
 
   <!-- 5 MEDIKAMENTE / ALLERGIEN -->
@@ -384,6 +382,28 @@ function neuerBogen() {
 }
 
 initFelder();
+
+/* Datum aus dem OP-Plan: Aufruf mit ?datum=JJJJ-MM-TT (Klick auf einen Tag im Kalender) füllt
+   OP-Datum, „Aufnahme / OP am" und Aufnahmedatum vor. Die Aufnahme richtet sich nach dem
+   Zeitpunkt (am OP-Tag / 1 Tag vor / n Tage vor), solange das Aufnahmedatum nicht von Hand geändert wurde. */
+let aufnahmeManuell = false;
+function tageAbziehen(iso, n){ const d = new Date(iso+'T12:00:00'); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10); }
+function setDatum(id, v){ const el=$(id); el.value=v; el.classList.toggle('empty', !v); }
+function aufnahmeNachrechnen(){
+  if (aufnahmeManuell || !$('a_opdatum').value) return;
+  let n = 0;
+  if ($('a_1tag').checked) n = 1;
+  else if ($('a_tagecb').checked) n = parseInt($('a_tage').value,10) || 0;
+  setDatum('a_datum', tageAbziehen($('a_opdatum').value, n));
+}
+$('a_datum').addEventListener('input', () => { aufnahmeManuell = true; });
+$('a_opdatum').addEventListener('input', () => { setDatum('kopf_opam', $('a_opdatum').value); setTimeout(aufnahmeNachrechnen,0); });
+['a_optag','a_1tag','a_tagecb'].forEach(id => $(id).addEventListener('change', () => setTimeout(aufnahmeNachrechnen,0)));
+$('a_tage').addEventListener('input', () => setTimeout(aufnahmeNachrechnen,0));
+(function(){
+  const d = new URLSearchParams(location.search).get('datum');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d||'')) { setDatum('a_opdatum', d); setDatum('kopf_opam', d); setDatum('a_datum', d); }
+})();
 </script>
 </body>
 </html>
