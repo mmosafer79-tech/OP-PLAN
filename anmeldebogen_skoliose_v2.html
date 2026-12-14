@@ -59,7 +59,7 @@ input.s{width:13mm;text-align:center}
 input.m{width:24mm}
 
 /* Zeile mit Beschriftung links */
-.rowl{display:grid;grid-template-columns:27mm 1fr;align-items:center;gap:0 3mm;padding:.6mm 0}
+.rowl{display:grid;grid-template-columns:27mm 1fr;align-items:center;gap:0 3mm;padding:1.4mm 0}
 .rowl > .k{line-height:1.15;font-size:8.2px;font-weight:700;color:var(--navy)}
 .rowl.top{align-items:start}
 .rowl.top > .k{padding-top:1.2mm}
@@ -68,6 +68,10 @@ input.m{width:24mm}
 .inl{display:inline-flex;align-items:baseline;gap:1.2mm;white-space:nowrap}
 
 i.oth{font-style:normal;font-size:8px;color:var(--mut)}
+.dw{display:flex;align-items:flex-end;gap:.5mm;position:relative}
+.dw input.dt{flex:1}
+.calbtn{border:none;background:none;cursor:pointer;font-size:13px;line-height:1;padding:0 1mm 1mm;color:var(--navy)}
+.dw .pk{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none}
 /* Kästchen */
 .cbx{display:inline-flex;align-items:center;line-height:1;gap:1.8mm;cursor:pointer;user-select:none;white-space:nowrap}
 .cbx input{position:absolute;opacity:0;width:0;height:0}
@@ -84,11 +88,17 @@ i.oth{font-style:normal;font-size:8px;color:var(--mut)}
 .sub{font-size:8.2px;font-weight:700;color:var(--navy);margin:1.2mm 0 .5mm}
 .sub:first-child{margin-top:0}
 .cols2 .rowl{grid-template-columns:22mm 1fr}
+.cols2 > div:nth-child(2) .sub{margin-top:3.6mm}
+.cols2 > div:nth-child(2) .sub:first-child{margin-top:0}
 
 /* Diagnostik-Matrix */
-.mx{display:grid;grid-template-columns:16mm 1fr 34mm;column-gap:3mm}
+.mx{display:grid;grid-template-columns:14mm 1fr 40mm;column-gap:3mm}
 .mx > div{padding:.7mm 0;border-top:1px solid var(--rule);display:flex;align-items:center;flex-wrap:wrap;gap:.6mm 4.5mm}
-.mx > .nk{grid-column:3;grid-row:2 / span 5;border-top:1px solid var(--rule);border-left:1px solid var(--rule);justify-content:center;padding-left:2mm}
+.mx > .rx{gap:.6mm 3mm;flex-wrap:nowrap;font-size:9.5px}
+.mx > .rx .cbx{gap:1.2mm}
+.mx > .nk{grid-column:3;grid-row:2 / span 5;border-top:1px solid var(--rule);border-left:1px solid var(--rule);flex-direction:column;align-items:flex-start;justify-content:flex-start;padding-left:2mm}
+.nkl{font-size:9px;line-height:1.3;color:#333}
+.nkl ul{margin:.3mm 0 0 3.2mm;padding:0}
 .mx > .h{border-top:none;font-size:7.6px;color:var(--mut);padding:0 0 .4mm;text-transform:uppercase;letter-spacing:.05em}
 .mx > .k{font-size:8.5px;font-weight:700;color:var(--navy)}
 
@@ -116,6 +126,7 @@ i.oth{font-style:normal;font-size:8px;color:var(--mut)}
   input[type=date].empty::-webkit-datetime-edit{opacity:0}
   input[type=date]::-webkit-calendar-picker-indicator{display:none}
   .cbx:hover .mark{background:#fff}
+  .calbtn{display:none}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
@@ -164,7 +175,6 @@ i.oth{font-style:normal;font-size:8px;color:var(--mut)}
   <div class="band"><span class="no">2</span>Eingriff / Untersuchung</div>
   <div class="rowl top"><span class="k">Diagnose</span><textarea id="o_diagnose" rows="1"></textarea></div>
   <div class="rowl top"><span class="k">1. Operation / Untersuchung</span><textarea id="o_op1" rows="1"></textarea></div>
-  <div class="rowl top"><span class="k">2. Operation / Untersuchung</span><textarea id="o_op2" rows="1"></textarea></div>
   <div class="rowl"><span class="k">SNZ · Seite · OP</span>
     <div class="chips" style="flex-wrap:nowrap;gap:0 5mm">
       <span class="inl">SNZ <input type="number" min="0" id="o_snz" class="s"> min</span>
@@ -244,14 +254,13 @@ i.oth{font-style:normal;font-size:8px;color:var(--mut)}
   <div class="mx">
     <div class="h"></div><div class="h">anfordern</div><div class="h">Narkoseabklärung</div>
     <div class="k">Röntgen</div>
-    <div>
+    <div class="rx">
       <label class="cbx"><input type="checkbox" id="d_hws"><span class="mark"></span>HWS</label>
       <label class="cbx"><input type="checkbox" id="d_lws"><span class="mark"></span>LWS</label>
       <label class="cbx"><input type="checkbox" id="d_pan"><span class="mark"></span>PAN (Ganzwirbelsäule)</label>
-      <label class="cbx"><input type="checkbox" id="d_bend"><span class="mark"></span>Bending</label><span style="flex-basis:100%;height:0"></span>
+      <label class="cbx"><input type="checkbox" id="d_bend"><span class="mark"></span>Bending</label>
       <label class="cbx"><input type="checkbox" id="d_funk"><span class="mark"></span>Funktion</label>
       <label class="cbx"><input type="checkbox" id="d_trak"><span class="mark"></span>Traktion</label>
-      <span class="inl"><i class="oth">weitere</i><input type="text" id="d_rx_frei" class="m" style="width:18mm" data-cb="d_rx_freicb"><label class="cbx"><input type="checkbox" id="d_rx_freicb"><span class="mark"></span></label></span>
     </div>
     <div class="k">CT</div>
     <div>
@@ -278,7 +287,16 @@ i.oth{font-style:normal;font-size:8px;color:var(--mut)}
       <span class="inl"><i class="oth">weitere</i><input type="text" id="d_lab_frei" class="m" style="width:18mm" data-cb="d_lab_freicb"><label class="cbx"><input type="checkbox" id="d_lab_freicb"><span class="mark"></span></label></span>
     </div>
     <div class="nk">
-      <label class="cbx"><input type="checkbox" id="d_narkose_std"><span class="mark"></span>nach Standard</label>
+      <label class="cbx"><input type="checkbox" id="d_narkose_std"><span class="mark"></span><b>nach Standard</b></label>
+      <div class="nkl">(<ul>
+        <li>MRT ganze Wirbelsäule</li>
+        <li>CT ganze Wirbelsäule in Narkose</li>
+        <li>umfassendes Labor</li>
+        <li>Röntgen</li>
+        <li>Traktionsaufnahme</li>
+        <li>Bending</li>
+        <li>…</li>
+      </ul>)</div>
     </div>
   </div>
 
@@ -383,21 +401,42 @@ function neuerBogen() {
 
 initFelder();
 
+/* ---- Datumsfelder: Tag.Monat.Jahr (TT.MM.JJJJ), tippbar mit automatischen Punkten
+   + Kalender-Knopf (nativer Datumswähler). Der Wert im Feld ist immer deutsch formatiert. ---- */
+const deIso  = s => { const m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(s||''); return m ? m[3]+'-'+m[2]+'-'+m[1] : ''; };
+const isoDe  = s => s ? s.split('-').reverse().join('.') : '';
+function datumMaske(el){
+  const v = el.value.replace(/\D/g,'').slice(0,8);
+  el.value = v.slice(0,2) + (v.length>2 ? '.'+v.slice(2,4) : '') + (v.length>4 ? '.'+v.slice(4) : '');
+}
+form.querySelectorAll('input[type=date]').forEach(el => {
+  el.type = 'text'; el.classList.add('dt'); el.inputMode = 'numeric'; el.maxLength = 10; el.placeholder = 'TT.MM.JJJJ';
+  const wrap = document.createElement('span'); wrap.className = 'dw';
+  el.parentNode.insertBefore(wrap, el); wrap.appendChild(el);
+  const pk = document.createElement('input'); pk.type = 'date'; pk.className = 'pk'; pk.tabIndex = -1; pk.setAttribute('aria-hidden','true');
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'calbtn'; btn.title = 'Kalender öffnen'; btn.textContent = '📅';
+  wrap.appendChild(btn); wrap.appendChild(pk);
+  btn.addEventListener('click', () => { pk.value = deIso(el.value); try { pk.showPicker(); } catch (_) { pk.focus(); pk.click(); } });
+  pk.addEventListener('change', () => { el.value = isoDe(pk.value); el.dispatchEvent(new Event('input', { bubbles:true })); });
+  el.addEventListener('input', e => { if (!(e.inputType||'').startsWith('delete')) datumMaske(el); });
+});
+
 /* Datum aus dem OP-Plan: Aufruf mit ?datum=JJJJ-MM-TT (Klick auf einen Tag im Kalender) füllt
    OP-Datum, „Aufnahme / OP am" und Aufnahmedatum vor. Die Aufnahme richtet sich nach dem
    Zeitpunkt (am OP-Tag / 1 Tag vor / n Tage vor), solange das Aufnahmedatum nicht von Hand geändert wurde. */
 let aufnahmeManuell = false;
 function tageAbziehen(iso, n){ const d = new Date(iso+'T12:00:00'); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10); }
-function setDatum(id, v){ const el=$(id); el.value=v; el.classList.toggle('empty', !v); }
+function setDatum(id, iso){ $(id).value = isoDe(iso); }
 function aufnahmeNachrechnen(){
-  if (aufnahmeManuell || !$('a_opdatum').value) return;
+  const op = deIso($('a_opdatum').value);
+  if (aufnahmeManuell || !op) return;
   let n = 0;
   if ($('a_1tag').checked) n = 1;
   else if ($('a_tagecb').checked) n = parseInt($('a_tage').value,10) || 0;
-  setDatum('a_datum', tageAbziehen($('a_opdatum').value, n));
+  setDatum('a_datum', tageAbziehen(op, n));
 }
 $('a_datum').addEventListener('input', () => { aufnahmeManuell = true; });
-$('a_opdatum').addEventListener('input', () => { setDatum('kopf_opam', $('a_opdatum').value); setTimeout(aufnahmeNachrechnen,0); });
+$('a_opdatum').addEventListener('input', () => { $('kopf_opam').value = $('a_opdatum').value; setTimeout(aufnahmeNachrechnen,0); });
 ['a_optag','a_1tag','a_tagecb'].forEach(id => $(id).addEventListener('change', () => setTimeout(aufnahmeNachrechnen,0)));
 $('a_tage').addEventListener('input', () => setTimeout(aufnahmeNachrechnen,0));
 (function(){
