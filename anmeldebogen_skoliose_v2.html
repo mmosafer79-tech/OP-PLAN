@@ -230,14 +230,11 @@ i.oth{font-style:normal;font-size:8px;color:var(--mut)}
         <label class="cbx gruen"><input type="checkbox" id="nk_gruen" data-grp="nk"><span class="mark"></span>grün</label>
       </div>
       <div class="sub">Rehabilitation</div>
-      <div class="chips" style="margin-bottom:.6mm">
-        <label class="cbx"><input type="checkbox" id="r_keine" data-excl="r_ahb r_6w"><span class="mark"></span>keine</label>
+      <div class="chips">
+        <label class="cbx"><input type="checkbox" id="r_keine" data-excl="r_ahb r_6w r_12w"><span class="mark"></span>keine</label>
         <label class="cbx"><input type="checkbox" id="r_ahb" data-excl="r_keine"><span class="mark"></span>AHB</label>
-        <label class="cbx"><input type="checkbox" id="r_6w" data-excl="r_keine"><span class="mark"></span>6 Wo. nach OP</label>
-      </div>
-      <div class="chips" style="flex-wrap:nowrap;gap:0 4mm">
-        <span class="inl">Reha ab <input type="date" id="r_ab" style="width:28mm"></span>
-        <span class="inl"><input type="number" min="0" id="r_wochen" class="s" style="width:9mm"> Wochen nach OP</span>
+        <label class="cbx"><input type="checkbox" id="r_6w" data-excl="r_keine"><span class="mark"></span>6 Wochen</label>
+        <label class="cbx"><input type="checkbox" id="r_12w" data-excl="r_keine"><span class="mark"></span>12 Wochen</label>
       </div>
     </div>
   </div>
@@ -259,15 +256,16 @@ i.oth{font-style:normal;font-size:8px;color:var(--mut)}
     <div><label class="cbx"><input type="checkbox" id="d_rx_itn"><span class="mark"></span>in ITN</label></div>
     <div class="k">CT</div>
     <div>
-      <label class="cbx"><input type="checkbox" id="d_ct_nav"><span class="mark"></span>CT Navigation WS</label>
-      <span class="inl"><i class="oth">weitere</i><input type="text" id="d_ct_frei" class="m" style="width:18mm" data-cb="d_ct_freicb"><label class="cbx"><input type="checkbox" id="d_ct_freicb"><span class="mark"></span></label></span>
+      <label class="cbx"><input type="checkbox" id="d_ct_hws"><span class="mark"></span>HWS</label>
+      <label class="cbx"><input type="checkbox" id="d_ct_bws"><span class="mark"></span>BWS</label>
+      <label class="cbx"><input type="checkbox" id="d_ct_lws"><span class="mark"></span>LWS</label>
     </div>
     <div><label class="cbx"><input type="checkbox" id="d_ct_itn"><span class="mark"></span>in ITN</label></div>
     <div class="k">MRT</div>
     <div>
-      <label class="cbx"><input type="checkbox" id="d_mrt_nav"><span class="mark"></span>Navigation Kopf</label>
-      <label class="cbx"><input type="checkbox" id="d_mrt_fkt"><span class="mark"></span>funktionell</label>
-      <span class="inl"><i class="oth">weitere</i><input type="text" id="d_mrt_frei" class="m" style="width:18mm" data-cb="d_mrt_freicb"><label class="cbx"><input type="checkbox" id="d_mrt_freicb"><span class="mark"></span></label></span>
+      <label class="cbx"><input type="checkbox" id="d_mrt_hws"><span class="mark"></span>HWS</label>
+      <label class="cbx"><input type="checkbox" id="d_mrt_bws"><span class="mark"></span>BWS</label>
+      <label class="cbx"><input type="checkbox" id="d_mrt_lws"><span class="mark"></span>LWS</label>
     </div>
     <div><label class="cbx"><input type="checkbox" id="d_mrt_itn"><span class="mark"></span>in ITN</label></div>
     <div class="k">Weitere</div>
