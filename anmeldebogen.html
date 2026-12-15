@@ -3,130 +3,153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anmeldebogen · Wirbelsäulenchirurgie</title>
+<title>Anmeldebogen · Skoliosenchirurgie</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0a2240">
 <style>
-:root{
-  --navy:#0a2240; --navy-light:#2a5080; --gold:#c9a84c;
-  --bg:#eef1f5; --surface:#ffffff; --border:#c8d0dc; --border-strong:#9aa8bd;
-  --text:#12233b; --muted:#5a7090; --line:#1a2a40;
-  --radius:8px;
-}
+/* ============================================================
+   ANMELDEBOGEN SKOLIOSENCHIRURGIE — LAYOUT-VORSCHLAG B
+   Gleiche Felder/IDs wie Entwurf 1, aber neu geordnet:
+   5 nummerierte Abschnitte in Arbeitsreihenfolge, wenig Rahmen,
+   Felder mit kleinen Beschriftungen, ja/nein-Spalten statt Fließtext.
+   ============================================================ */
+:root{--navy:#0a2240;--gold:#c9a84c;--bg:#eef1f5;--ink:#111;--mut:#5a6b82;--rule:#cfd6e1;--focus:#eaf2ff}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:13px;line-height:1.4}
+body{font-family:Arial,Helvetica,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:10px;line-height:1.3}
 
-/* ---------- Auth-Gate ---------- */
-#authGate{position:fixed;inset:0;z-index:9999;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:2rem}
-#authGate .box{background:#fff;border-radius:12px;padding:1.6rem;width:min(340px,90vw);box-shadow:0 10px 40px rgba(0,0,0,.3)}
-#authGate h2{font-size:16px;color:var(--navy);margin-bottom:.3rem}
-#authGate p{font-size:12px;color:var(--muted);margin-bottom:1rem}
-#authGate input{width:100%;padding:9px 11px;font-size:14px;border:1px solid var(--border);border-radius:6px;margin-bottom:8px}
-#authGate button{width:100%;padding:10px;font-size:14px;font-weight:600;border:none;border-radius:6px;background:var(--navy);color:#fff;cursor:pointer}
-#authGate button:hover{background:var(--navy-light)}
-#authErr{color:#a32d2d;font-size:12px;min-height:16px;margin-top:4px}
-
-/* ---------- Toolbar (bildschirm) ---------- */
+/* Toolbar (Bildschirm) */
 .toolbar{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:9px 18px;box-shadow:0 2px 8px rgba(10,34,64,.25)}
 .toolbar .t-title{font-size:14px;font-weight:600}
+.toolbar .badge{font-size:10px;font-weight:700;letter-spacing:.08em;background:var(--gold);color:var(--navy);padding:2px 7px;border-radius:10px}
 .toolbar .spacer{flex:1}
-.toolbar a,.toolbar button{font-size:12px;font-weight:500;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);color:#fff;padding:7px 13px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.toolbar a,.toolbar button{font:500 12px 'Segoe UI',system-ui,Arial,sans-serif;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);color:#fff;padding:7px 13px;border-radius:6px;cursor:pointer;text-decoration:none}
 .toolbar button.gold{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:600}
-.toolbar button:hover{background:rgba(255,255,255,.2)}
-.toolbar button.gold:hover{background:#e8c97a}
-#saveState{font-size:11px;color:rgba(255,255,255,.6);min-width:90px}
-
-/* ---------- Blatt (A4) ---------- */
-.sheet-wrap{padding:22px 12px 60px;display:flex;justify-content:center}
-.sheet{background:var(--surface);width:210mm;max-width:100%;padding:14mm 14mm 12mm;box-shadow:0 3px 18px rgba(10,34,64,.12);border:1px solid var(--border)}
+.sheet-wrap{padding:14px 12px 60px;overflow-x:auto}
+.sheet{background:#fff;width:210mm;min-width:760px;margin:0 auto;padding:9mm 11mm 8mm;box-shadow:0 3px 18px rgba(10,34,64,.14)}
 
 /* Kopf */
-.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:10px}
-.brand-title{font-size:19px;font-weight:700;letter-spacing:.01em}
-.brand-sub{font-size:11px;color:var(--muted);margin-top:2px}
-.brand-logo{text-align:right;font-size:12px;line-height:1.3}
-.brand-logo .lg{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px}
-.brand-logo .dot{width:22px;height:22px;border-radius:50%;background:var(--gold);display:inline-block}
-.brand-logo .lg-sub{color:var(--muted);font-weight:400;font-size:11px}
+.head{display:grid;grid-template-columns:50mm 1fr 56mm;align-items:center;gap:6mm}
+.head img{width:44mm;display:block}
+.head h1{font-size:17px;line-height:1.15}
+.head h1 small{display:block;font-size:9.5px;font-weight:400;color:var(--mut);margin-top:1mm}
+.zbm{border:1px solid #9aa8bd;border-radius:3px;padding:1.6mm 2.5mm;background:#f6f8fb}
+.zbm .cap{font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:1mm}
+.zbm .l{display:grid;grid-template-columns:auto 1fr;gap:.8mm 2mm;align-items:end;font-size:9px}
 
-/* Patientenetikett (Traunstein) */
-.etikett{border:1px dashed var(--border-strong);border-radius:5px;height:22mm;display:flex;align-items:center;justify-content:center;color:#b3bfcf;font-size:11px;margin-bottom:9px}
+/* Abschnittsband */
+.band{display:flex;align-items:center;gap:2mm;margin:3mm 0 1.2mm;font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--navy)}
+.band .no{width:4.8mm;height:4.8mm;border-radius:50%;background:var(--navy);color:#fff;font-size:8.5px;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center}
+.band::after{content:"";flex:1;height:1.5px;background:var(--navy);opacity:.85}
+.band .hint{font-weight:400;letter-spacing:0;text-transform:none;color:var(--mut);font-size:8.5px}
 
-/* Felder-Grundlagen */
-.row{display:grid;gap:0 14px;margin-bottom:2px}
-.field{display:flex;align-items:baseline;gap:6px;padding:3px 0;min-height:26px}
-.field > label{color:var(--muted);font-size:11px;white-space:nowrap;flex-shrink:0}
-.field .fill{flex:1;border:none;border-bottom:1px solid var(--border-strong);background:transparent;font-size:13px;font-family:inherit;color:var(--text);padding:1px 2px 2px;min-width:0}
-.field .fill:focus{outline:none;border-bottom-color:var(--navy);background:#f6f9ff}
-.fill.short{flex:0 0 62px}
-textarea.fill{resize:vertical;min-height:22px;border:1px solid var(--border-strong);border-radius:5px;line-height:1.35}
-input.fill::placeholder,textarea.fill::placeholder{color:#b3bfcf}
-select.fill{border:none;border-bottom:1px solid var(--border-strong);background:transparent;font-family:inherit;font-size:13px;color:var(--text)}
+/* Felder: kleine Beschriftung oben, Linie unten */
+.g{display:grid;gap:1.2mm 5mm}
+.c6{grid-template-columns:repeat(6,1fr)}
+.f{display:flex;flex-direction:column;min-width:0}
+.f > .lbl{font-size:7.2px;color:var(--mut);letter-spacing:.02em}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],textarea{
+  font:inherit;font-size:10.5px;color:#0a2240;background:transparent;border:none;border-bottom:1px solid #9aa8bd;
+  padding:.4mm 1px;min-width:0;border-radius:0;height:5.2mm;width:100%}
+textarea{resize:none;overflow:hidden;display:block;line-height:1.3;height:auto;min-height:5.2mm}
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--navy);background:var(--focus)}
+input.s{width:13mm;text-align:center}
+input.m{width:24mm}
 
-.block{border:1px solid var(--border);border-radius:var(--radius);padding:9px 12px;margin-bottom:9px}
-.block > .bt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--navy);margin-bottom:6px}
-.block.zbm{background:#f4f6fa}
-.block.zbm .bt{color:var(--muted)}
+/* Zeile mit Beschriftung links */
+.rowl{display:grid;grid-template-columns:27mm 1fr;align-items:center;gap:0 3mm;padding:1.4mm 0}
+.rowl > .k{line-height:1.15;font-size:8.2px;font-weight:700;color:var(--navy)}
+.rowl.top{align-items:start}
+.rowl.top > .k{padding-top:1.2mm}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:.6mm 4.5mm}
+.chips .sep{width:1px;height:4mm;background:var(--rule);margin:0 1mm}
+.inl{display:inline-flex;align-items:baseline;gap:1.2mm;white-space:nowrap}
 
-/* Checkbox-Optik wie Papier: ☐ / ☒ */
-.cbx{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;user-select:none;padding:3px 0}
+i.oth{font-style:normal;font-size:8px;color:var(--mut)}
+.dw{display:flex;align-items:flex-end;gap:.5mm;position:relative}
+.dw input.dt{flex:1}
+.calbtn{border:none;background:none;cursor:pointer;font-size:13px;line-height:1;padding:0 1mm 1mm;color:var(--navy)}
+.dw .pk{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none}
+/* Kästchen */
+.cbx{display:inline-flex;align-items:center;line-height:1;gap:1.8mm;cursor:pointer;user-select:none;white-space:nowrap}
 .cbx input{position:absolute;opacity:0;width:0;height:0}
-.cbx .mark{width:15px;height:15px;border:1.6px solid var(--line);border-radius:2px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;font-weight:700;line-height:1}
-.cbx input:checked + .mark::after{content:"✕";color:var(--navy)}
+.cbx .mark{width:4.6mm;height:4.6mm;border:1.4px solid #000;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:4mm;line-height:1;font-weight:700;background:#fff}
+.cbx input:checked + .mark::after{content:"✕"}
 .cbx input:focus-visible + .mark{outline:2px solid var(--navy);outline-offset:1px}
+.cbx:hover .mark{background:var(--focus)}
+.cbx.rot .mark{border-color:#c62828}.cbx.rot input:checked + .mark{background:#c62828;color:#fff}
+.cbx.gelb .mark{border-color:#d9a400}.cbx.gelb input:checked + .mark{background:#ffd23f}
+.cbx.gruen .mark{border-color:#2e7d32}.cbx.gruen input:checked + .mark{background:#2e7d32;color:#fff}
 
-.cbx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px 14px}
-.cbx-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.inline-cbx{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
+/* Zwei Spalten */
+.cols2{display:grid;grid-template-columns:1.12fr 1fr;gap:0 7mm}
+.sub{font-size:8.2px;font-weight:700;color:var(--navy);margin:1.2mm 0 .5mm}
+.sub:first-child{margin-top:0}
+.cols2 .rowl{grid-template-columns:22mm 1fr}
+.cols2 > div:nth-child(2) .sub{margin-top:3.6mm}
+.cols2 > div:nth-child(2) .sub:first-child{margin-top:0}
 
-.sep{height:1px;background:var(--border);margin:7px 0}
-.hint{font-size:10.5px;color:var(--muted)}
-.tag{font-size:10.5px;font-weight:700;color:var(--navy);white-space:nowrap}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
-/* Gerinnung: je Präparat eine Zeile über die volle Blattbreite —
-   Präparat | nicht absetzen | absetzen ab | Datum | Bridging */
-.ger-rows{display:grid;grid-template-columns:auto auto auto 118px auto;align-items:center;gap:2px 12px;justify-content:start}
-.ger-rows .fill{width:118px}
-.diag-sub{margin-left:24px;display:flex;flex-wrap:wrap;gap:2px 18px}
+/* Diagnostik-Matrix */
+.mx{display:grid;grid-template-columns:14mm 1fr 40mm;column-gap:3mm}
+.mx > div{padding:.7mm 0;border-top:1px solid var(--rule);display:flex;align-items:center;flex-wrap:wrap;gap:.6mm 4.5mm}
+.mx > .rx{gap:.6mm 3mm;flex-wrap:nowrap;font-size:9.5px}
+.mx > .rx .cbx{gap:1.2mm}
+.mx > .nk{grid-column:3;grid-row:2 / span 5;border-top:1px solid var(--rule);border-left:1px solid var(--rule);flex-direction:column;align-items:flex-start;justify-content:flex-start;padding-left:2mm}
+.nkl{font-size:9px;line-height:1.3;color:#333}
+.nkl ul{margin:.3mm 0 0 3.2mm;padding:0}
+.mx > .h{border-top:none;font-size:7.6px;color:var(--mut);padding:0 0 .4mm;text-transform:uppercase;letter-spacing:.05em}
+.mx > .k{font-size:8.5px;font-weight:700;color:var(--navy)}
 
-/* Befund-Matrix */
-.bef{width:100%;border-collapse:collapse;font-size:12px}
-.bef th{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:2px 6px;border-bottom:1px solid var(--border)}
-.bef td{padding:3px 6px;border-bottom:1px solid var(--border)}
-.bef td:first-child{font-weight:600;width:64px}
-.bef input[type=text],.bef input[type=date]{width:100%;border:none;border-bottom:1px solid var(--border-strong);background:transparent;font-family:inherit;font-size:12px;padding:1px 2px}
-.bef input:focus{outline:none;border-bottom-color:var(--navy);background:#f6f9ff}
-.bef .hz{width:46px}
+/* Medikamente: ja/nein-Spalten */
+.yn{display:grid;grid-template-columns:1fr 11mm 11mm;align-items:center}
+.yn > *{padding:.5mm 0;border-top:1px solid var(--rule)}
+.yn > .h{border-top:none;font-size:7.6px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;text-align:center;padding:0 0 .4mm}
+.yn > .n{font-size:9.5px}
+.yn > .c{display:flex;justify-content:center}
 
-/* Fuss */
-.sheet-foot{display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid var(--line);padding-top:8px;margin-top:10px;gap:16px}
-.sig{border-bottom:1px solid var(--line);height:16mm;min-width:56mm;flex:1}
-.sig-lbl{font-size:10px;color:var(--muted);margin-top:2px}
+/* Fuß */
+.foot{display:grid;grid-template-columns:1fr 1fr 48mm;gap:0 6mm;align-items:end;margin-top:3.5mm}
+.sig{border-bottom:1px solid #000;height:9mm;grid-column:1 / 3}
+.sig-lbl{font-size:7.6px;color:var(--mut);margin-top:.8mm;grid-column:1 / 3}
 
-/* Standort-abhängige Bereiche.
-   Nur ausblenden, nie einblenden — sonst überschreibt das Einblenden den
-   eigentlichen display-Wert des Elements (flex bei .field/.inline-cbx). */
-[data-only].hidden{display:none !important}
-
-/* ---------- Druck ---------- */
+/* Druck */
 @media print{
-  @page{size:A4;margin:10mm}
-  body{background:#fff;font-size:11px}
-  .toolbar,#authGate,#versandOverlay{display:none !important}
-  .sheet-wrap{padding:0;display:block}
-  .sheet{box-shadow:none;border:none;width:auto;padding:0}
-  .field .fill,select.fill{border-bottom:1px solid #333}
-  textarea.fill{border:1px solid #333}
-  .block{break-inside:avoid}
-  .cbx .mark{border-color:#000}
-  .etikett{border-color:#333}
-  .bef input{border-bottom:1px solid #333}
+  @page{size:A4;margin:6mm 9mm}
+  body{background:#fff}
+  .toolbar,.hinweis{display:none !important}
+  .sheet-wrap{padding:0;overflow:visible}
+  .sheet{box-shadow:none;width:auto;min-width:0;margin:0;padding:0;zoom:.96}
+  input,textarea{background:none !important}
+  input::placeholder,textarea::placeholder{color:transparent}
+  input[type=date].empty::-webkit-datetime-edit{opacity:0}
+  input[type=date]::-webkit-calendar-picker-indicator{display:none}
+  .cbx:hover .mark{background:#fff}
+  .calbtn{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-@media(max-width:640px){
-  .cbx-grid{grid-template-columns:1fr 1fr}
-  .two-col{grid-template-columns:1fr}
-  .toolbar{flex-wrap:wrap}
-}
+
+/* Anmeldung / Versand-Panel / Status */
+#authGate{position:fixed;inset:0;z-index:9999;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:2rem}
+#authGate .box{background:#fff;border-radius:12px;padding:1.6rem;width:min(340px,90vw);box-shadow:0 10px 40px rgba(0,0,0,.3);font-size:14px}
+#authGate h2{font-size:16px;color:var(--navy);margin-bottom:.3rem}
+#authGate p{font-size:12px;color:var(--mut);margin-bottom:1rem}
+#authGate input{width:100%;padding:9px 11px;font-size:14px;border:1px solid var(--rule);border-radius:6px;margin-bottom:8px}
+#authGate button{width:100%;padding:10px;font-size:14px;font-weight:600;border:none;border-radius:6px;background:var(--navy);color:#fff;cursor:pointer}
+#authErr{color:#c62828;font-size:12px;margin-top:6px}
+#saveState{font-size:11px;color:rgba(255,255,255,.7);min-width:90px}
+#versandOverlay{position:fixed;inset:0;z-index:9000;background:rgba(10,34,64,.55);align-items:center;justify-content:center;padding:2rem;display:none}
+#versandOverlay .vbox{background:#fff;border-radius:12px;padding:1.5rem;width:min(430px,92vw);box-shadow:0 12px 46px rgba(0,0,0,.32);font-size:13px}
+#versandOverlay h2{font-size:16px;color:var(--navy);margin-bottom:.4rem}
+#versandOverlay .vinfo{font-size:12.5px;color:var(--mut);line-height:1.55;margin-bottom:1.1rem}
+#versandOverlay .vtext{font-size:12.5px;line-height:1.55;margin-bottom:1rem}
+#versandOverlay .vbtns{display:flex;flex-direction:column;gap:8px}
+#versandOverlay button{padding:10px;font-size:13.5px;font-weight:600;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--navy);cursor:pointer}
+#versandOverlay .v2{padding:8px;font-size:12.5px;font-weight:400;color:var(--mut)}
+#versandOverlay .v3{border:none;background:var(--navy);color:#fff}
+#versandOverlay .v4{border:none;background:transparent;font-size:12.5px;font-weight:400;color:var(--mut)}
+@media print{#authGate,#versandOverlay{display:none !important}}
 </style>
 </head>
 <body>
@@ -137,373 +160,230 @@ select.fill{border:none;border-bottom:1px solid var(--border-strong);background:
     <h2>Anmeldung erforderlich</h2>
     <p>Der Anmeldebogen enthält Patientendaten. Bitte mit dem OP-Plan-Konto anmelden.</p>
     <input type="text" id="agEmail" placeholder="Benutzername oder E-Mail" autocomplete="username">
-    <input type="password" id="agPass" placeholder="Passwort" autocomplete="current-password">
-    <button onclick="agSignIn()">Anmelden</button>
+    <input type="password" id="agPass" placeholder="Passwort" autocomplete="current-password" onkeydown="if(event.key==='Enter')agSignIn()">
+    <button type="button" onclick="agSignIn()">Anmelden</button>
     <div id="authErr"></div>
   </div>
 </div>
 
-<!-- ============ TOOLBAR ============ -->
 <div class="toolbar">
-  <span class="t-title">Anmeldebogen Wirbelsäulenchirurgie · Traunstein</span>
+  <span class="t-title">Anmeldebogen Skoliosenchirurgie · Traunstein</span>
   <span class="spacer"></span>
   <span id="saveState"></span>
   <a href="index.html" title="Zurück zum OP-Plan">← OP-Plan</a>
   <button class="nur-schreib" onclick="neuerBogen()" title="Leeren Bogen">＋ Neu</button>
-  <button onclick="druckenPDF()" title="Drucken / als PDF speichern">🖨 Drucken/PDF</button>
+  <button onclick="window.print()" title="Drucken / als PDF speichern">🖨 Drucken/PDF</button>
   <button class="nur-schreib" onclick="versenden()" title="Erst speichern + OP-Plan-Eintrag, danach verschlüsselte Word-Datei und Mail ans ZBM">✉ Speichern &amp; Versenden</button>
   <button class="gold nur-schreib" onclick="speichern()" title="In Datenbank speichern + OP-Plan-Eintrag">💾 Speichern</button>
 </div>
 
-<!-- ============ VERSAND-PANEL ============
-     Erscheint NACH erfolgreichem Speichern. Grund: mailto und Druckdialog
-     brauchen eine frische User-Activation; lief das Speichern dahinter, ging
-     es verloren, sobald die Mail-App den Fokus übernahm. Jetzt ist der Bogen
-     bereits in der Datenbank, bevor hier irgendetwas geöffnet wird. -->
-<div id="versandOverlay" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(10,34,64,.55);align-items:center;justify-content:center;padding:2rem">
-  <div style="background:#fff;border-radius:12px;padding:1.5rem;width:min(430px,92vw);box-shadow:0 12px 46px rgba(0,0,0,.32)">
-    <h2 style="font-size:16px;color:var(--navy);margin-bottom:.4rem">Bogen gespeichert ✓ <span style="font-size:10px;font-weight:400;color:var(--muted)">Stand 29.11.-c</span></h2>
-    <p id="versandInfo" style="font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:1.1rem"></p>
-    <p style="font-size:12.5px;line-height:1.55;margin-bottom:1rem">
-      Für den Versand ans ZBM: <b>zuerst</b> die verschlüsselte Word-Datei sichern, <b>dann</b> den Mail-Entwurf öffnen und die Datei dort anhängen. Das ZBM-Passwort liegt separat vor.
-    </p>
-    <div style="display:flex;flex-direction:column;gap:8px">
-      <button onclick="wordSichern()" style="padding:10px;font-size:13.5px;font-weight:600;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--navy);cursor:pointer">🔒 1. Verschlüsselte Word-Datei sichern</button>
-      <button onclick="ordnerWechseln()" style="padding:8px;font-size:12.5px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--muted);cursor:pointer">📁 Ordner wechseln</button>
-      <button onclick="mailOeffnen()" style="padding:10px;font-size:13.5px;font-weight:600;border:none;border-radius:6px;background:var(--navy);color:#fff;cursor:pointer">✉ 2. Mail-Entwurf ans ZBM öffnen</button>
-      <button onclick="schliesseVersand()" style="padding:9px;font-size:12.5px;border:none;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer">Schließen</button>
+<!-- ============ VERSAND-PANEL (erscheint NACH erfolgreichem Speichern) ============ -->
+<div id="versandOverlay" style="display:none">
+  <div class="vbox">
+    <h2>Bogen gespeichert ✓</h2>
+    <p id="versandInfo" class="vinfo"></p>
+    <p class="vtext">Für den Versand ans ZBM: <b>zuerst</b> die verschlüsselte Word-Datei sichern, <b>dann</b> den Mail-Entwurf öffnen und die Datei dort anhängen. Das ZBM-Passwort liegt separat vor.</p>
+    <div class="vbtns">
+      <button type="button" onclick="wordSichern()" class="v1">🔒 1. Verschlüsselte Word-Datei sichern</button>
+      <button type="button" onclick="ordnerWechseln()" class="v2">📁 Ordner wechseln</button>
+      <button type="button" onclick="mailOeffnen()" class="v3">✉ 2. Mail-Entwurf ans ZBM öffnen</button>
+      <button type="button" onclick="schliesseVersand()" class="v4">Schließen</button>
     </div>
   </div>
 </div>
 
-<!-- ============ BLATT ============ -->
 <div class="sheet-wrap">
 <form id="bogen" class="sheet" autocomplete="off" onsubmit="return false">
 
   <!-- KOPF -->
-  <div class="sheet-head">
+  <div class="head">
+    <img src="icons/ksob-logo.png" alt="Kliniken Südostbayern">
+    <h1>Skoliosenchirurgie<small>Anmeldung zur Operation / Untersuchung</small></h1>
+    <div class="zbm">
+      <div class="cap">Vom ZBM auszufüllen</div>
+      <div class="l"><span>OPV</span><input type="text" id="opv">
+                     <span>Aufnahme / OP am</span><input type="date" id="kopf_opam" class="date"></div>
+    </div>
+  </div>
+
+  <!-- 1 PATIENT -->
+  <div class="band"><span class="no">1</span>Patient</div>
+  <div class="g c6">
+    <div class="f s3"><span class="lbl">Name, Vorname</span><input type="text" id="p_name"></div>
+    <div class="f s2"><span class="lbl">Geburtsdatum</span><input type="date" id="p_gebdat"></div>
+    <div class="f"><span class="lbl">Geschlecht</span>
+      <span class="chips" style="gap:0 3mm;height:5.8mm">
+        <label class="cbx"><input type="checkbox" id="p_w" data-grp="geschl"><span class="mark"></span>w</label>
+        <label class="cbx"><input type="checkbox" id="p_m" data-grp="geschl"><span class="mark"></span>m</label></span></div>
+    <div class="f s3"><span class="lbl">PLZ / Ort</span><input type="text" id="p_ort"></div>
+    <div class="f s3"><span class="lbl">E-Mail</span><input type="email" id="p_mail"></div>
+    <div class="f s3"><span class="lbl">Telefon mobil</span><input type="tel" id="p_mobil"></div>
+    <div class="f s3"><span class="lbl">Telefon Festnetz</span><input type="tel" id="p_fest"></div>
+  </div>
+
+  <!-- 2 EINGRIFF -->
+  <div class="band"><span class="no">2</span>Eingriff / Untersuchung</div>
+  <div class="rowl top"><span class="k">Diagnose</span><textarea id="o_diagnose" rows="1"></textarea></div>
+  <div class="rowl top"><span class="k">1. Operation / Untersuchung</span><textarea id="o_op1" rows="1"></textarea></div>
+  <div class="rowl top"><span class="k">Implantat</span><textarea id="f_implantat" rows="1"></textarea></div>
+  <div class="rowl"><span class="k">SNZ · Seite · OP</span>
+    <div class="chips" style="flex-wrap:nowrap;gap:0 5mm">
+      <span class="inl">SNZ <input type="number" min="0" id="o_snz" class="s"> min</span>
+      <label class="cbx"><input type="checkbox" id="o_re" data-grp="seite"><span class="mark"></span>rechts</label>
+      <label class="cbx"><input type="checkbox" id="o_li" data-grp="seite"><span class="mark"></span>links</label>
+      <span class="inl" style="flex:1">Operateur <input type="text" id="o_operateur"></span>
+    </div></div>
+  <div class="rowl"><span class="k">Lagerung</span>
+    <div class="chips">
+      <label class="cbx"><input type="checkbox" id="l_bauch" data-grp="lag"><span class="mark"></span>Bauchlage</label>
+      <label class="cbx"><input type="checkbox" id="l_rueck" data-grp="lag"><span class="mark"></span>Rücken</label>
+      <label class="cbx"><input type="checkbox" id="l_sre" data-grp="lag"><span class="mark"></span>Seitenlage re</label>
+      <label class="cbx"><input type="checkbox" id="l_sli" data-grp="lag"><span class="mark"></span>Seitenlage li</label>
+    </div></div>
+  <div class="rowl"><span class="k">Zusatz</span>
+    <div class="chips">
+      <label class="cbx"><input type="checkbox" id="l_cell"><span class="mark"></span>Cell-Saver</label>
+      <label class="cbx"><input type="checkbox" id="l_ionm"><span class="mark"></span>IONM erforderlich</label>
+      <label class="cbx"><input type="checkbox" id="l_ss"><span class="mark"></span>Single Shot</label>
+    </div></div>
+
+  <!-- 3 AUFNAHME & PLANUNG -->
+  <div class="band"><span class="no">3</span>Aufnahme &amp; Planung</div>
+  <div class="cols2">
     <div>
-      <div class="brand-title" id="brandTitle">Wirbelsäulenchirurgie</div>
-      <div class="brand-sub" id="brandSub">Anmeldebogen zur operativen Behandlung</div>
-    </div>
-    <div class="brand-logo">
-      <span class="lg"><span class="dot"></span><span id="brandClinic">Praxis Mosafer Spine</span></span>
-      <div class="lg-sub" id="brandClinicSub">Wirbelsäulen- &amp; Skoliosechirurgie</div>
-    </div>
-  </div>
-
-  <!-- PATIENTENDATEN -->
-  <div class="block">
-    <div class="bt">Patient</div>
-    <div class="etikett" data-only="traunstein">Patientenetikett</div>
-    <div class="row two-col">
-      <div class="field"><label>Name, Vorname *</label><input class="fill" id="p_name" placeholder="Nachname, Vorname"></div>
-      <div class="field"><label>Geb.-Datum *</label><input class="fill" id="p_gebdat" type="text" placeholder="TT.MM.JJJJ"></div>
-      <div class="field"><label>Geschlecht</label><input class="fill" id="p_geschlecht" placeholder="M / W / D"></div>
-      <div class="field"><label>Fall-/Aufnahme-Nr.</label><input class="fill" id="p_fallnr" placeholder="z. B. 101562629"></div>
-      <div class="field"><label>Straße</label><input class="fill" id="p_strasse" placeholder="Straße Nr."></div>
-      <div class="field"><label>PLZ / Ort</label><input class="fill" id="p_ort" placeholder="PLZ Ort"></div>
-      <div class="field"><label>Krankenkasse</label><input class="fill" id="p_kasse" placeholder="Kasse"></div>
-      <div class="field"><label>Vers.-Nr.</label><input class="fill" id="p_versnr" placeholder="Versichertennummer"></div>
-      <div class="field"><label>Kostenträger</label><input class="fill" id="p_kostentraeger" placeholder="ALLG. / BG / privat"></div>
-      <div class="field"><label>Behandlungskat.</label><input class="fill" id="p_bkat" placeholder="z. B. Allg. BGP"></div>
-      <!-- Tel. Patient stand früher im ZBM-Kasten. Auf Wunsch des ZBM (07/2026)
-           hier hoch: Bei Patienten aus der Praxis-Sprechstunde liegt im KIS kein
-           aktueller Datensatz, das ZBM kann die Nummer also nicht selbst ermitteln.
-           Bewusst dieselbe Spalte tel_pat — kein zweites Feld, keine Doppelerfassung. -->
-      <div class="field"><label>Tel. Patient *</label><input class="fill" id="z_tel_pat" type="tel" placeholder="Telefon / Mobil"></div>
-    </div>
-    <div class="sep"></div>
-    <div class="inline-cbx">
-      <label class="cbx"><input type="checkbox" id="c_begleitperson"><span class="mark"></span>mit Begleitperson</label>
-      <label class="cbx"><input type="checkbox" id="c_terminieren"><span class="mark"></span>Pat. terminieren</label>
-      <div class="field" style="flex:1;min-width:220px"><label>Wunschmonat / -termin</label><input class="fill" id="p_wunschtermin" placeholder="z. B. September"></div>
-    </div>
-    <div class="hint" style="margin-top:4px">* Pflichtfeld</div>
-  </div>
-
-  <!-- DRINGLICHKEIT + EINGRIFF -->
-  <div class="block">
-    <div class="bt">Dringlichkeit &amp; Eingriff</div>
-    <div class="inline-cbx" style="margin-bottom:6px">
-      <label class="cbx"><input type="radio" name="dring" value="Elektiv" checked onchange="syncWarteliste()"><span class="mark"></span>Elektiv</label>
-      <label class="cbx"><input type="radio" name="dring" value="dringlich" onchange="syncWarteliste()"><span class="mark"></span>Dringlich</label>
-      <label class="cbx"><input type="radio" name="dring" value="Notfall" onchange="syncWarteliste()"><span class="mark"></span>Notfall</label>
-      <label class="cbx"><input type="radio" name="dring" value="Warteliste" onchange="syncWarteliste()"><span class="mark"></span>Warteliste</label>
-    </div>
-    <div id="wlHint" style="display:none;font-size:9pt;color:#8a6d1a;background:#fff8e6;border:1px solid #f0e0a8;border-radius:6px;padding:5px 9px;margin-bottom:6px">
-      Warteliste gewählt: Der Fall wird <b>ohne OP-Termin</b> gespeichert und erscheint im OP-Plan unter „Warteliste". Das OP-Datum ist deshalb deaktiviert.
-    </div>
-    <div class="two-col">
-      <div class="field"><label>Kategorie Nebenerkrankungen (A/B/C)</label>
-        <select class="fill" id="f_nk" title="Schweregrad Nebenerkrankungen — Bedeutung je Abteilung">
-          <option value="">–</option><option value="A">A</option><option value="B">B</option><option value="C">C</option>
-        </select></div>
-      <div class="field"></div>
-    </div>
-    <div class="field"><label>Diagnose *</label><textarea class="fill" id="f_diagnose" rows="1" placeholder="Diagnose"></textarea></div>
-    <div class="two-col">
-      <div class="field"><label>ICD-10</label><input class="fill" id="f_icd" placeholder="z. B. M96.0"></div>
-      <div class="field"><label>OPS-Code</label><input class="fill" id="f_ops" placeholder="z. B. 5-836"></div>
-    </div>
-    <div class="field"><label>1. Operation</label><textarea class="fill" id="f_op1_text" rows="1" placeholder="geplante Operation"></textarea></div>
-    <div class="field"><label>2. Operation</label><textarea class="fill" id="f_op2_text" rows="1" placeholder="optional"></textarea></div>
-    <div class="two-col">
-      <div class="field"><label>Operateur</label><input class="fill" id="f_operateur" placeholder="Name"></div>
-      <div class="field"><label>OP-Dauer</label><input class="fill short" id="f_dauer" type="number" min="0" placeholder="0"><span class="hint">min</span></div>
-      <div class="field"><label>Seite</label><input class="fill" id="f_seite" placeholder="li / re / bds"></div>
-    </div>
-    <div class="sep"></div>
-    <div class="inline-cbx">
-      <span class="tag">Lagerung:</span>
-      <label class="cbx"><input type="radio" name="lagerung" value="Bauchlage"><span class="mark"></span>Bauchlage</label>
-      <label class="cbx"><input type="radio" name="lagerung" value="Rücken"><span class="mark"></span>Rücken</label>
-      <label class="cbx"><input type="radio" name="lagerung" value="Seitenlagerung"><span class="mark"></span>Seitenlagerung</label>
-      <label class="cbx"><input type="radio" name="lagerung" value="Halotraktion"><span class="mark"></span>Halotraktion</label>
-    </div>
-    <div class="sep"></div>
-    <div class="inline-cbx">
-      <span class="tag">Neuromonitoring:</span>
-      <label class="cbx"><input type="radio" name="ionm_req" value="erforderlich"><span class="mark"></span>IONM erforderlich</label>
-      <label class="cbx"><input type="radio" name="ionm_req" value="nicht_erforderlich"><span class="mark"></span>kein IONM erforderlich</label>
-    </div>
-    <div class="sep"></div>
-    <div class="inline-cbx">
-      <span class="tag">Antibiose:</span>
-      <label class="cbx"><input type="checkbox" id="ab_single"><span class="mark"></span>Single shot</label>
-      <label class="cbx"><input type="checkbox" id="ab_cefu"><span class="mark"></span>Cefuroxim</label>
-      <div class="field" style="flex:1;min-width:160px"><label>sonstiges</label><input class="fill" id="ab_sonst" placeholder="…"></div>
-    </div>
-    <div class="sep"></div>
-    <div class="two-col">
-      <div class="field"><label>Implantat</label><input class="fill" id="f_implantat" placeholder="z. B. Expedium"></div>
-      <label class="cbx"><input type="checkbox" id="f_impl_best"><span class="mark"></span>Implantat muss bestellt werden → sep. Bogen</label>
-    </div>
-    <div class="sep"></div>
-    <div class="inline-cbx">
-      <span class="tag">Blut:</span>
-      <label class="cbx"><input type="checkbox" id="b_blutgruppe"><span class="mark"></span>Blutgruppe inkl. AK</label>
-      <label class="cbx"><input type="checkbox" id="b_ery"><span class="mark"></span>EK bereitstellen</label>
-      <label class="cbx"><input type="checkbox" id="b_cellsaver"><span class="mark"></span>Cell-Saver</label>
-      <label class="cbx"><input type="checkbox" id="f_icu"><span class="mark"></span>ICU post OP</label>
-    </div>
-    <!-- Labor: auf Wunsch des ZBM (07/2026). Ein Kästchen genügt — ein Labor ohne
-         CRP wird hier nie angefordert. Zusätzliche Parameter als Freitext. -->
-    <div class="inline-cbx" style="margin-top:4px">
-      <span class="tag">Labor:</span>
-      <label class="cbx"><input type="checkbox" id="lab_standard"><span class="mark"></span>Standardlabor inkl. CRP</label>
-      <div class="field" style="flex:1;min-width:200px"><label>erweiterte Parameter</label><input class="fill" id="lab_zusatz" placeholder="z. B. Quick/INR, TSH, HbA1c"></div>
-    </div>
-  </div>
-
-  <!-- AUFNAHME & PLANUNG -->
-  <div class="block">
-    <div class="bt">Aufnahme &amp; Planung</div>
-    <div class="inline-cbx">
-      <label class="cbx"><input type="radio" name="aufn" value="stationär"><span class="mark"></span>stationär</label>
-      <label class="cbx"><input type="radio" name="aufn" value="ambulant"><span class="mark"></span>ambulant</label>
-      <label class="cbx" data-only="traunstein"><input type="checkbox" id="f_aoz"><span class="mark"></span>OP i. AOZ möglich</label>
-    </div>
-    <div class="sep"></div>
-    <div class="two-col">
-      <div class="field"><label>OP innerhalb</label>
-        <input class="fill short" id="f_innerhalb" type="number" min="0" placeholder="0">
-        <select class="fill" id="f_innerhalb_einheit">
-          <option value="">–</option><option value="Tage">Tage</option><option value="Wochen">Wochen</option><option value="Monate">Monate</option>
-        </select>
+      <div class="sub">Aufnahme</div>
+      <div class="chips">
+        <label class="cbx"><input type="checkbox" id="a_stat" data-grp="aufn"><span class="mark"></span>stationär</label>
+        <label class="cbx"><input type="checkbox" id="a_amb" data-grp="aufn"><span class="mark"></span>ambulant</label>
+        <label class="cbx"><input type="checkbox" id="a_br" data-grp="aufn"><span class="mark"></span>Behandlungsraum</label>
       </div>
-      <div class="field"><label>nicht vor</label><input class="fill short" id="f_nichtvor" type="number" min="0" placeholder="0"><span class="hint">Tagen</span></div>
-      <div class="field"><label>OP-Datum</label><input class="fill" id="f_opdatum" type="date"></div>
-      <div class="field"><label>Uhrzeit</label><input class="fill" id="f_uhrzeit" type="time"></div>
-    </div>
-    <div class="inline-cbx">
-      <span class="tag">Aufnahme:</span>
-      <label class="cbx"><input type="radio" name="aufnzeit" value="am OP-Tag"><span class="mark"></span>am OP-Tag</label>
-      <label class="cbx"><input type="radio" name="aufnzeit" value="1 Tag vor OP"><span class="mark"></span>1 Tag vor OP</label>
-    </div>
-    <div class="two-col">
-      <div class="field"><label>Verweildauer ca.</label><input class="fill short" id="f_verweil" type="number" min="0" placeholder="0"><span class="hint">Tage</span></div>
-      <div class="field"><label>präop. Tage</label><input class="fill short" id="f_praeop" type="number" min="0" placeholder="0">
-        <label style="color:var(--muted);font-size:11px;margin-left:8px">postop. Tage</label><input class="fill short" id="f_postop" type="number" min="0" placeholder="0"></div>
-    </div>
-    <div class="inline-cbx" data-only="traunstein">
-      <span class="tag">Unterbringung:</span>
-      <label class="cbx"><input type="radio" name="unterbr" value="1 Bett"><span class="mark"></span>1 Bett</label>
-      <label class="cbx"><input type="radio" name="unterbr" value="2 Bett"><span class="mark"></span>2 Bett</label>
-      <label class="cbx"><input type="radio" name="unterbr" value="Chefarztwahl"><span class="mark"></span>Chefarztwahl</label>
-    </div>
-  </div>
-
-  <div class="two-col">
-    <!-- REHABILITATION -->
-    <div class="block">
-      <div class="bt">Rehabilitation</div>
-      <div class="inline-cbx">
-        <label class="cbx"><input type="radio" name="reha" value="AHB"><span class="mark"></span>AHB</label>
-        <label class="cbx"><input type="radio" name="reha" value="6 Wo. nach OP"><span class="mark"></span>6 Wo. nach OP</label>
-        <label class="cbx"><input type="radio" name="reha" value="keine"><span class="mark"></span>keine</label>
+      <div class="sub">Zeitpunkt</div>
+      <div class="chips" style="flex-wrap:nowrap">
+        <label class="cbx"><input type="checkbox" id="a_optag" data-grp="aufnzeit"><span class="mark"></span>am OP-Tag</label>
+        <label class="cbx"><input type="checkbox" id="a_1tag" data-grp="aufnzeit"><span class="mark"></span>1 Tag vor OP</label>
+        <span class="inl"><input type="number" min="0" id="a_tage" class="s" data-cb="a_tagecb" style="width:9mm"><label class="cbx"><input type="checkbox" id="a_tagecb" data-grp="aufnzeit"><span class="mark"></span>Tage vor OP</label></span>
       </div>
-      <div class="field"><label>Reha planen ab</label><input class="fill" id="r_ab" type="date"></div>
-      <div class="field"><label>bevorzugt in</label><input class="fill" id="r_klinik" placeholder="Wunschklinik"></div>
-      <div class="field" data-only="traunstein"><label>Sozialdienstinfo durch ZBM am</label><input class="fill" id="r_sozial" type="date"></div>
-    </div>
-
-    <!-- KINDER / KONSILE / KORSETT -->
-    <div class="block">
-      <div class="bt">Kinder / Korsett</div>
-      <div class="inline-cbx">
-        <label class="cbx"><input type="checkbox" id="k_narkose"><span class="mark"></span>Narkose</label>
-        <label class="cbx"><input type="checkbox" id="k_sedierung"><span class="mark"></span>in Sedierung</label>
+      <div class="sub">Aufenthalt</div>
+      <div class="chips" style="flex-wrap:nowrap;gap:0 4mm">
+        <span class="inl">Verweildauer ca. <input type="number" min="0" id="a_vwd" class="s" style="width:9mm"> d</span>
+        <label class="cbx"><input type="checkbox" id="a_icu"><span class="mark"></span>ICU post OP</label>
+        <label class="cbx"><input type="checkbox" id="a_begl"><span class="mark"></span>mit Begleitperson</label>
       </div>
-      <div class="sep"></div>
-      <div class="inline-cbx">
-        <span class="tag">Korsett:</span>
-        <label class="cbx"><input type="radio" name="korsett" value="Ja"><span class="mark"></span>Ja</label>
-        <label class="cbx"><input type="radio" name="korsett" value="Nein"><span class="mark"></span>Nein</label>
-        <div class="field" style="flex:1;min-width:120px"><input class="fill" id="korsett_sonst" placeholder="Sonstiges…"></div>
+      <div class="g c6" style="margin-top:2mm;gap:0 4mm">
+        <div class="f s3"><span class="lbl">Aufnahmedatum</span><input type="date" id="a_datum"></div>
+        <div class="f s3"><span class="lbl">OP-Datum</span><input type="date" id="a_opdatum"></div>
+      </div>
+    </div>
+    <div>
+      <div class="sub">Unterbringung</div>
+      <div class="chips" style="margin-bottom:.6mm">
+        <label class="cbx"><input type="checkbox" id="a_pkv"><span class="mark"></span>Privatversicherung</label>
+        <label class="cbx"><input type="checkbox" id="a_wla"><span class="mark"></span>Wahlleistung Arzt</label>
+      </div>
+      <div class="chips">
+        <label class="cbx"><input type="checkbox" id="a_1b" data-grp="bett"><span class="mark"></span>1 Bett</label>
+        <label class="cbx"><input type="checkbox" id="a_2b" data-grp="bett"><span class="mark"></span>2 Bett</label>
+      </div>
+      <div class="sub">Nebenerkrankung</div>
+      <div class="chips">
+        <label class="cbx rot"><input type="checkbox" id="nk_rot" data-grp="nk"><span class="mark"></span>rot</label>
+        <label class="cbx gelb"><input type="checkbox" id="nk_gelb" data-grp="nk"><span class="mark"></span>gelb</label>
+        <label class="cbx gruen"><input type="checkbox" id="nk_gruen" data-grp="nk"><span class="mark"></span>grün</label>
+      </div>
+      <div class="sub">Rehabilitation</div>
+      <div class="chips">
+        <label class="cbx"><input type="checkbox" id="r_keine" data-excl="r_ahb r_6w r_12w"><span class="mark"></span>keine</label>
+        <label class="cbx"><input type="checkbox" id="r_ahb" data-excl="r_keine"><span class="mark"></span>AHB</label>
+        <label class="cbx"><input type="checkbox" id="r_6w" data-excl="r_keine"><span class="mark"></span>6 Wochen</label>
+        <label class="cbx"><input type="checkbox" id="r_12w" data-excl="r_keine"><span class="mark"></span>12 Wochen</label>
       </div>
     </div>
   </div>
 
-  <!-- GERINNUNG & MEDIKAMENTE -->
-  <div class="block">
-    <div class="bt">Gerinnung &amp; Medikamente</div>
-    <label class="cbx"><input type="checkbox" id="m_keine"><span class="mark"></span><b>Pat. nimmt keine Medikamente</b></label>
-    <div class="sep"></div>
-    <div class="ger-rows">
-      <span class="tag">ASS</span>
-      <label class="cbx"><input type="radio" name="ass" value="nicht absetzen"><span class="mark"></span>nicht absetzen</label>
-      <label class="cbx"><input type="radio" name="ass" value="absetzen ab"><span class="mark"></span>absetzen ab</label>
-      <input class="fill" id="m_ass_ab" type="date">
-      <span></span>
-
-      <span class="tag">Clopidogrel / OAK</span>
-      <label class="cbx"><input type="radio" name="clopi" value="nicht absetzen"><span class="mark"></span>nicht absetzen</label>
-      <label class="cbx"><input type="radio" name="clopi" value="absetzen ab"><span class="mark"></span>absetzen ab</label>
-      <input class="fill" id="m_clopi_ab" type="date">
-      <span></span>
-
-      <span class="tag">Marcumar</span>
-      <label class="cbx"><input type="radio" name="marc" value="nicht absetzen"><span class="mark"></span>nicht absetzen</label>
-      <label class="cbx"><input type="radio" name="marc" value="absetzen ab"><span class="mark"></span>absetzen ab</label>
-      <input class="fill" id="m_marc_ab" type="date">
-      <label class="cbx"><input type="radio" name="marc" value="Bridging"><span class="mark"></span>Bridging</label>
+  <!-- 4 DIAGNOSTIK -->
+  <div class="band"><span class="no">4</span>Diagnostik</div>
+  <div class="mx">
+    <div class="h"></div><div class="h">anfordern</div><div class="h">Narkoseabklärung</div>
+    <div class="k">Röntgen</div>
+    <div class="rx">
+      <label class="cbx"><input type="checkbox" id="d_hws"><span class="mark"></span>HWS</label>
+      <label class="cbx"><input type="checkbox" id="d_lws"><span class="mark"></span>LWS</label>
+      <label class="cbx"><input type="checkbox" id="d_pan"><span class="mark"></span>PAN (Ganzwirbelsäule)</label>
+      <label class="cbx"><input type="checkbox" id="d_bend"><span class="mark"></span>Bending</label>
+      <label class="cbx"><input type="checkbox" id="d_funk"><span class="mark"></span>Funktion</label>
+      <label class="cbx"><input type="checkbox" id="d_trak"><span class="mark"></span>Traktion</label>
     </div>
-    <div class="sep"></div>
-    <div class="two-col">
-      <div>
-        <label class="cbx"><input type="checkbox" id="m_metformin"><span class="mark"></span>Metformin absetzen</label><br>
-        <label class="cbx"><input type="checkbox" id="m_glp"><span class="mark"></span>Ozempic® / Trulicity® (GLP-1) absetzen</label><br>
-        <label class="cbx"><input type="checkbox" id="m_schrittmacher"><span class="mark"></span>Herzschrittmacher</label><br>
-        <label class="cbx"><input type="checkbox" id="f_abfuehren"><span class="mark"></span>präoperativ abführen</label>
-      </div>
-      <div>
-        <div class="field"><label>Sonstiges</label><input class="fill" id="m_sonstiges" placeholder="…"></div>
-        <div class="field"><label>Allergien</label><input class="fill" id="f_allergien" placeholder="…"></div>
-      </div>
+    <div class="k">CT</div>
+    <div>
+      <label class="cbx"><input type="checkbox" id="d_ct_hws"><span class="mark"></span>HWS</label>
+      <label class="cbx"><input type="checkbox" id="d_ct_bws"><span class="mark"></span>BWS</label>
+      <label class="cbx"><input type="checkbox" id="d_ct_lws"><span class="mark"></span>LWS</label>
     </div>
-    <div class="hint" style="margin-top:4px">Entscheidung ggf. gemeinsam mit Anästhesie bzw. Kardiologie.</div>
-  </div>
-
-  <!-- DIAGNOSTIK (anzufordern) -->
-  <div class="block">
-    <div class="bt">Diagnostik anfordern</div>
-    <div class="cbx-grid two">
-      <div>
-        <label class="cbx"><input type="checkbox" id="d_roentgen"><span class="mark"></span><b>Röntgen</b></label>
-        <div class="diag-sub">
-          <label class="cbx"><input type="checkbox" id="d_rx_hws"><span class="mark"></span>HWS</label>
-          <label class="cbx"><input type="checkbox" id="d_rx_lws"><span class="mark"></span>LWS</label>
-          <label class="cbx"><input type="checkbox" id="d_rx_pan"><span class="mark"></span>PAN (Ganzwirbelsäule)</label>
-        </div>
-        <label class="cbx"><input type="checkbox" id="d_funktion"><span class="mark"></span>Funktionsaufnahmen</label>
-        <div class="diag-sub">
-          <label class="cbx"><input type="checkbox" id="d_bending"><span class="mark"></span>Bending</label>
-          <label class="cbx"><input type="checkbox" id="d_traktion"><span class="mark"></span>Traktionsaufnahme</label>
-        </div>
-        <label class="cbx"><input type="checkbox" id="d_ct"><span class="mark"></span><b>CT</b></label>
-        <div class="diag-sub">
-          <label class="cbx"><input type="checkbox" id="d_ct_nav"><span class="mark"></span>CT Navigation WS</label>
-        </div>
-      </div>
-      <div>
-        <label class="cbx"><input type="checkbox" id="d_mrt"><span class="mark"></span><b>MRT</b></label>
-        <div class="diag-sub">
-          <label class="cbx"><input type="checkbox" id="d_mrt_navkopf"><span class="mark"></span>MRT Navigation Kopf</label>
-          <label class="cbx"><input type="checkbox" id="d_mrt_funkt"><span class="mark"></span>MRT funktionell</label>
-        </div>
-        <label class="cbx"><input type="checkbox" id="d_infiltration"><span class="mark"></span>diagn. Infiltration</label>
-        <label class="cbx"><input type="checkbox" id="d_myelo"><span class="mark"></span>Myelographie</label>
-        <div class="field" style="margin-top:4px"><label>Sonstiges</label><input class="fill" id="d_sonstiges" placeholder="…"></div>
-      </div>
+    <div class="k">MRT</div>
+    <div>
+      <label class="cbx"><input type="checkbox" id="d_mrt_hws"><span class="mark"></span>HWS</label>
+      <label class="cbx"><input type="checkbox" id="d_mrt_bws"><span class="mark"></span>BWS</label>
+      <label class="cbx"><input type="checkbox" id="d_mrt_lws"><span class="mark"></span>LWS</label>
+    </div>
+    <div class="k">Weitere</div>
+    <div>
+      <label class="cbx"><input type="checkbox" id="d_myelo"><span class="mark"></span>Myelographie</label>
+      <label class="cbx"><input type="checkbox" id="d_infil"><span class="mark"></span>diagn. Infiltration</label>
+    </div>
+    <div class="k">Labor</div>
+    <div>
+      <label class="cbx"><input type="checkbox" id="d_bg"><span class="mark"></span>BG inkl. AK</label>
+      <span class="inl"><label class="cbx"><input type="checkbox" id="d_ekcb"><span class="mark"></span>EK</label><input type="number" min="0" id="d_ek" class="s" data-cb="d_ekcb"></span>
+      <label class="cbx"><input type="checkbox" id="d_crp"><span class="mark"></span>Standard inkl. CRP</label>
+      <span class="inl"><i class="oth">weitere</i><input type="text" id="d_lab_frei" class="m" style="width:18mm" data-cb="d_lab_freicb"><label class="cbx"><input type="checkbox" id="d_lab_freicb"><span class="mark"></span></label></span>
+    </div>
+    <div class="nk">
+      <label class="cbx"><input type="checkbox" id="d_narkose_std"><span class="mark"></span><b>nach Standard</b></label>
+      <div class="nkl"><ul>
+        <li>MRT ganze Wirbelsäule</li>
+        <li>CT ganze Wirbelsäule in Narkose</li>
+        <li>umfassendes Labor</li>
+        <li>Röntgen</li>
+        <li>Traktionsaufnahme</li>
+        <li>Bending</li>
+        <li>…</li>
+      </ul></div>
     </div>
   </div>
 
-  <!-- BEFUNDE PRÄSTATIONÄR -->
-  <div class="block">
-    <div class="bt">Befunde prästationär</div>
-    <table class="bef">
-      <thead><tr><th></th><th>Status</th><th>geplant am</th><th class="hz">Hz</th></tr></thead>
-      <tbody>
-        <tr>
-          <td>Rö</td>
-          <td><label class="cbx"><input type="radio" name="bef_ro" value="vorhanden"><span class="mark"></span>vorh.</label>
-              <label class="cbx"><input type="radio" name="bef_ro" value="ausstehend"><span class="mark"></span>ausst.</label></td>
-          <td><input type="date" id="bef_ro_geplant"></td>
-          <td><input type="text" class="hz" id="bef_ro_hz"></td>
-        </tr>
-        <tr>
-          <td>CT</td>
-          <td><label class="cbx"><input type="radio" name="bef_ct" value="vorhanden"><span class="mark"></span>vorh.</label>
-              <label class="cbx"><input type="radio" name="bef_ct" value="ausstehend"><span class="mark"></span>ausst.</label></td>
-          <td><input type="date" id="bef_ct_geplant"></td>
-          <td><input type="text" class="hz" id="bef_ct_hz"></td>
-        </tr>
-        <tr>
-          <td>MRT</td>
-          <td><label class="cbx"><input type="radio" name="bef_mrt" value="vorhanden"><span class="mark"></span>vorh.</label>
-              <label class="cbx"><input type="radio" name="bef_mrt" value="ausstehend"><span class="mark"></span>ausst.</label></td>
-          <td><input type="date" id="bef_mrt_geplant"></td>
-          <td><input type="text" class="hz" id="bef_mrt_hz"></td>
-        </tr>
-        <tr>
-          <td><input type="text" id="bef_sonst_label" placeholder="…"></td>
-          <td><label class="cbx"><input type="radio" name="bef_sonst" value="vorhanden"><span class="mark"></span>vorh.</label>
-              <label class="cbx"><input type="radio" name="bef_sonst" value="ausstehend"><span class="mark"></span>ausst.</label></td>
-          <td><input type="date" id="bef_sonst_geplant"></td>
-          <td><input type="text" class="hz" id="bef_sonst_hz"></td>
-        </tr>
-      </tbody>
-    </table>
+  <!-- 5 MEDIKAMENTE / ALLERGIEN -->
+  <div class="band"><span class="no">5</span>Medikamente / Allergien</div>
+  <div class="cols2" style="grid-template-columns:1fr 1.15fr">
+    <div>
+      <label class="cbx" style="margin-bottom:1.2mm"><input type="checkbox" id="m_keine"><span class="mark"></span><b>Pat. nimmt keine Medikamente</b></label>
+      <div class="yn">
+        <div class="h" style="text-align:left">Absetzen?</div><div class="h">ja</div><div class="h">nein</div>
+        <div class="n">ASS</div><div class="c"><label class="cbx"><input type="checkbox" id="m_ass_j" data-grp="ass"><span class="mark"></span></label></div><div class="c"><label class="cbx"><input type="checkbox" id="m_ass_n" data-grp="ass"><span class="mark"></span></label></div>
+        <div class="n">Metformin</div><div class="c"><label class="cbx"><input type="checkbox" id="m_met_j" data-grp="met"><span class="mark"></span></label></div><div class="c"><label class="cbx"><input type="checkbox" id="m_met_n" data-grp="met"><span class="mark"></span></label></div>
+        <div class="n">GLP-1</div><div class="c"><label class="cbx"><input type="checkbox" id="m_glp_j" data-grp="glp"><span class="mark"></span></label></div><div class="c"><label class="cbx"><input type="checkbox" id="m_glp_n" data-grp="glp"><span class="mark"></span></label></div>
+        <div class="n">OAK</div><div class="c"><label class="cbx"><input type="checkbox" id="m_oak_j" data-grp="oak"><span class="mark"></span></label></div><div class="c"><label class="cbx"><input type="checkbox" id="m_oak_n" data-grp="oak"><span class="mark"></span></label></div>
+        <div class="n">Marcumar – Bridging</div><div class="c"><label class="cbx"><input type="checkbox" id="m_marc_br"><span class="mark"></span></label></div><div></div>
+      </div>
+    </div>
+    <div>
+      <div class="f"><span class="lbl">Allergien</span><textarea id="m_allergien" rows="1"></textarea></div>
+      <div class="rowl" style="grid-template-columns:27mm 1fr;margin-top:1mm"><span class="k">Herzschrittmacher</span>
+        <div class="chips"><label class="cbx"><input type="checkbox" id="m_sm"><span class="mark"></span>SM-Kontrolle</label>
+          <label class="cbx"><input type="checkbox" id="m_kard"><span class="mark"></span>Kard.-Abklärung</label></div></div>
+      <div class="rowl" style="grid-template-columns:27mm 1fr"><span class="k">Präop. abführen</span>
+        <div class="chips"><label class="cbx"><input type="checkbox" id="m_abf_stat" data-grp="abf"><span class="mark"></span>stationär</label>
+          <label class="cbx"><input type="checkbox" id="m_abf_zh" data-grp="abf"><span class="mark"></span>zuhause</label></div></div>
+      <div class="f" style="margin-top:1mm"><span class="lbl">Medikamente / sonstiges</span><textarea id="m_sonst" rows="1"></textarea></div>
+    </div>
   </div>
 
-  <!-- BEMERKUNG -->
-  <div class="field"><label>Bemerkung</label><textarea class="fill" id="f_notiz" rows="2" placeholder="freie Notiz"></textarea></div>
-
-  <!-- FUSS: ANORDNENDER ARZT -->
-  <div class="sheet-foot">
-    <div style="flex:1">
-      <div class="field"><label>Anordnender Arzt</label><input class="fill" id="f_arzt" value="Dr. med. Mostafa Mosafer"></div>
-      <div class="field"><label>Tel. / WLAN für Rückfragen</label><input class="fill" id="f_arzt_tel" placeholder="Durchwahl"></div>
-    </div>
-    <div style="width:60mm">
-      <div class="sig"></div>
-      <div class="sig-lbl">Unterschrift</div>
-    </div>
-    <div class="field" style="width:130px"><label>Datum</label><input class="fill" id="f_erstellt" type="date"></div>
-  </div>
-
-  <!-- ZBM (nur Traunstein) -->
-  <div class="block zbm" data-only="traunstein" style="margin-top:9px">
-    <div class="bt">Vom ZBM auszufüllen</div>
-    <div class="two-col">
-      <div class="field"><label>OPV</label><input class="fill" id="z_opv"></div>
-      <div class="field"><label>OPV Anästhesie</label><input class="fill" id="z_opv_anae"></div>
-      <div class="field"><label>OP am</label><input class="fill" id="z_op_am" type="date"></div>
-      <div class="field"><label>Tel. Angehörige</label><input class="fill" id="z_tel_angeh"></div>
-      <div class="field"><label>Betreuer</label><input class="fill" id="z_betreuer"></div>
-    </div>
-    <div class="hint" style="margin-top:6px">ZBM-Fax Traunstein: 0861/705-2219 · ZBM-Fax Reichenhall: 08651/772619</div>
+  <!-- FUSS -->
+  <div class="foot">
+    <div class="f"><span class="lbl">Anordnender Arzt (Druckschrift)</span><input type="text" id="f_arzt" value="Dr. med. Mostafa Mosafer"></div>
+    <div class="f"><span class="lbl">Tel. / WLAN für Rückfragen</span><input type="text" id="f_tel"></div>
+    <div></div>
+    <div class="sig"></div><div></div>
+    <div class="sig-lbl">Unterschrift anordnender Arzt</div>
   </div>
 
 </form>
@@ -511,114 +391,161 @@ select.fill{border:none;border-bottom:1px solid var(--border-strong);background:
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
-/* ============================================================
-   ANMELDEBOGEN · Wirbelsäulenchirurgie
-   Sprechstundenanforderung / Anmeldung zur operativen Behandlung
-   für das Klinikum Traunstein (KSOB).
+const $ = id => document.getElementById(id);
+const form = $('bogen');
 
-   Speichert nach Supabase (Tabelle 'anmeldeboegen', auth-only)
-   + erzeugt/aktualisiert den OP-Plan-Eintrag (op_eingriffe).
-   Aufruf mit ?id=AB… lädt einen vorhandenen Bogen zum Bearbeiten.
-   ============================================================ */
-
-/* ---- Standort-abhängiges Branding ---- */
-const STANDORTE = {
-  traunstein: {
-    title: 'Wirbelsäulenchirurgie',
-    sub:   'Sprechstundenanforderung / Anmeldung zur operativen Behandlung',
-    clinic:'Klinikum Traunstein',
-    clinicSub:'Kliniken Südostbayern AG'
+/* Kästchen mit Gruppenlogik:
+   data-grp  = nur eines je Gruppe (wie Radiobutton, aber durch erneutes Klicken abwählbar — wie auf Papier)
+   data-excl = beim Ankreuzen diese Kästchen-IDs abwählen (z. B. „keine" schließt „AHB" aus)
+   data-cb   = (an einem Eingabefeld) das zugehörige Kästchen automatisch an-/abhaken */
+form.addEventListener('change', e => {
+  const t = e.target;
+  if (t.type !== 'checkbox') return;
+  if (t.checked) {
+    if (t.dataset.grp) form.querySelectorAll(`input[type=checkbox][data-grp="${t.dataset.grp}"]`)
+      .forEach(o => { if (o !== t) setCb(o, false); });
+    if (t.dataset.excl) t.dataset.excl.split(' ').forEach(id => { const o = $(id); if (o) setCb(o, false); });
+  } else {
+    clearCompanion(t);
   }
-};
-let standort = 'traunstein';
-
-function setStandort(s){
-  standort = STANDORTE[s] ? s : 'traunstein';
-  const B = STANDORTE[standort];
-  document.getElementById('brandTitle').textContent = B.title;
-  document.getElementById('brandSub').textContent   = B.sub;
-  document.getElementById('brandClinic').textContent= B.clinic;
-  document.getElementById('brandClinicSub').textContent = B.clinicSub;
-  document.querySelectorAll('[data-only]').forEach(el=>{
-    el.classList.toggle('hidden', el.dataset.only !== standort);
-  });
+});
+function setCb(box, on) { box.checked = on; if (!on) clearCompanion(box); }
+/* Abgewähltes Kästchen mit Freitext/Zahl daneben („__ Tage vor OP"): Wert mitlöschen,
+   sonst steht auf dem Ausdruck eine Zahl ohne gesetztes Kreuz. */
+function clearCompanion(box) {
+  form.querySelectorAll(`[data-cb="${box.id}"]`).forEach(i => { i.value = ''; });
+}
+form.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.cb) {
+    const box = $(t.dataset.cb), on = t.value.trim() !== '';
+    box.checked = on;
+    if (on) box.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  if (t.tagName === 'TEXTAREA') grow(t);
+  if (t.type === 'date') t.classList.toggle('empty', !t.value);
+});
+/* Datumsfelder: Kalender-Leiste öffnet sich bei Klick irgendwo ins Feld (nicht nur auf das kleine Symbol). */
+form.addEventListener('click', e => {
+  const t = e.target;
+  if (t.type === 'date' && typeof t.showPicker === 'function') { try { t.showPicker(); } catch (_) {} }
+});
+function grow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+function initFelder() {
+  form.querySelectorAll('input[type=date]').forEach(i => i.classList.toggle('empty', !i.value));
+  form.querySelectorAll('textarea').forEach(grow);
 }
 
-/* ---- Supabase (gleiche Instanz wie OP-Plan) ---- */
+/* Alle Werte als flaches Objekt (Basis für die spätere Datenbank-Anbindung). */
+function werte() {
+  const o = {};
+  form.querySelectorAll('input[id],textarea[id],select[id]').forEach(el => {
+    o[el.id] = el.type === 'checkbox' ? el.checked : el.value.trim();
+  });
+  return o;
+}
+
+let neuerBogen = function(){};
+
+initFelder();
+
+/* ---- Datumsfelder: Tag.Monat.Jahr (TT.MM.JJJJ), tippbar mit automatischen Punkten
+   + Kalender-Knopf (nativer Datumswähler). Der Wert im Feld ist immer deutsch formatiert. ---- */
+const deIso  = s => { const m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(s||''); return m ? m[3]+'-'+m[2]+'-'+m[1] : ''; };
+const isoDe  = s => s ? s.split('-').reverse().join('.') : '';
+function datumMaske(el){
+  const v = el.value.replace(/\D/g,'').slice(0,8);
+  el.value = v.slice(0,2) + (v.length>2 ? '.'+v.slice(2,4) : '') + (v.length>4 ? '.'+v.slice(4) : '');
+}
+form.querySelectorAll('input[type=date]').forEach(el => {
+  el.type = 'text'; el.classList.add('dt'); el.inputMode = 'numeric'; el.maxLength = 10; el.placeholder = 'TT.MM.JJJJ';
+  const wrap = document.createElement('span'); wrap.className = 'dw';
+  el.parentNode.insertBefore(wrap, el); wrap.appendChild(el);
+  const pk = document.createElement('input'); pk.type = 'date'; pk.className = 'pk'; pk.tabIndex = -1; pk.setAttribute('aria-hidden','true');
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'calbtn'; btn.title = 'Kalender öffnen'; btn.textContent = '📅';
+  wrap.appendChild(btn); wrap.appendChild(pk);
+  btn.addEventListener('click', () => { pk.value = deIso(el.value); try { pk.showPicker(); } catch (_) { pk.focus(); pk.click(); } });
+  pk.addEventListener('change', () => { el.value = isoDe(pk.value); el.dispatchEvent(new Event('input', { bubbles:true })); });
+  el.addEventListener('input', e => { if (!(e.inputType||'').startsWith('delete')) datumMaske(el); });
+});
+
+/* Datum aus dem OP-Plan: Aufruf mit ?datum=JJJJ-MM-TT (Klick auf einen Tag im Kalender) füllt
+   OP-Datum, „Aufnahme / OP am" und Aufnahmedatum vor. Die Aufnahme richtet sich nach dem
+   Zeitpunkt (am OP-Tag / 1 Tag vor / n Tage vor), solange das Aufnahmedatum nicht von Hand geändert wurde. */
+let aufnahmeManuell = false;
+function tageAbziehen(iso, n){ const d = new Date(iso+'T12:00:00'); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10); }
+function setDatum(id, iso){ $(id).value = isoDe(iso); }
+function aufnahmeNachrechnen(){
+  const op = deIso($('a_opdatum').value);
+  if (aufnahmeManuell || !op) return;
+  let n = 0;
+  if ($('a_1tag').checked) n = 1;
+  else if ($('a_tagecb').checked) n = parseInt($('a_tage').value,10) || 0;
+  setDatum('a_datum', tageAbziehen(op, n));
+}
+$('a_datum').addEventListener('input', () => { aufnahmeManuell = true; });
+$('a_opdatum').addEventListener('input', () => { $('kopf_opam').value = $('a_opdatum').value; setTimeout(aufnahmeNachrechnen,0); });
+['a_optag','a_1tag','a_tagecb'].forEach(id => $(id).addEventListener('change', () => setTimeout(aufnahmeNachrechnen,0)));
+$('a_tage').addEventListener('input', () => setTimeout(aufnahmeNachrechnen,0));
+(function(){
+  const d = new URLSearchParams(location.search).get('datum');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d||'')) { setDatum('a_opdatum', d); setDatum('kopf_opam', d); setDatum('a_datum', d); }
+})();
+</script>
+<script>
+/* Supabase (gleiche Instanz wie OP-Plan) */
 const SUPABASE_URL  = 'https://rcchxtczknnqqyavmxzv.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJjY2h4dGN6a25ucXF5YXZteHp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwNDQxODUsImV4cCI6MjA5NTYyMDE4NX0.U-JHBVq8uzdvicayfIuSK4aG12dMUkh6i5z8Oy5Yea4';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
 });
+const standort = 'traunstein';
+const LAYOUT = 'skoliose_v2';
+let currentId = null;      // ID des geladenen/gespeicherten Bogens
+let zielFallId = null;     // Verknüpfung mit bestehendem Kalenderfall (index.html „Anlegen")
+let bogenUhrzeit = '';     // Uhrzeit aus Kalender-Slot (?uhrzeit=) bzw. geladenem Bogen
+const setState = txt => { $('saveState').textContent = txt; };
 
-let currentId = null;   // id des aktuell geladenen/gespeicherten Bogens
-/* Ziel-Fall, mit dem dieser NEUE Bogen beim Speichern verknüpft werden soll —
-   kommt aus dem "Anlegen"-Link im Falldetail-Panel eines bogenlosen Kalender-
-   fcase-Terminfalls (index.html, zeigeBogen()). Fund 2026-09-02: der Link
-   versprach "Anlegen und mit diesem Fall verknüpfen", übergab aber gar keine
-   Fall-ID — jeder so angelegte Bogen landete als eigenständiger, unverknüpfter
-   Warteliste-Fall statt am angeklickten Termin. Explizite ID statt der
-   bestehenden unscharfen Name+GebDat+Datum-Adoption, weil hier ohnehin kein
-   Datum vorbelegt ist (die unscharfe Heuristik würde also nie greifen). */
-let zielFallId = null;
-
-/* ---------- Auth ---------- */
+/* ---------- Auth & Rolle ---------- */
 async function checkAuth(){
   const { data:{ session } } = await sb.auth.getSession();
-  if(session){ document.getElementById('authGate').style.display='none'; ladeRolleBogen(); }
-  else       { document.getElementById('authGate').style.display='flex'; }
+  if(session){ $('authGate').style.display='none'; ladeRolleBogen(); }
+  else       { $('authGate').style.display='flex'; }
   return !!session;
 }
-
-/* Rollen wie im OP-Plan (rollen_schema.sql): lesen = Bogen nur ansehen und
-   drucken. Durchgesetzt wird serverseitig per RLS — hier nur das UI. */
 let ROLLE = null;
 const darfSchreiben = () => ROLLE === 'admin' || ROLLE === 'planer';
-
 async function ladeRolleBogen(){
   const { data, error } = await sb.rpc('app_rolle');
-  if (error) console.warn('Rolle nicht ermittelbar:', error.message);
+  if(error) console.warn('Rolle nicht ermittelbar:', error.message);
   ROLLE = data || 'lesen';   // fail-closed
   const schreib = darfSchreiben();
   document.querySelectorAll('.nur-schreib').forEach(el => el.style.display = schreib ? '' : 'none');
   if(!schreib){
-    document.querySelectorAll('.sheet-wrap input, .sheet-wrap select, .sheet-wrap textarea')
-      .forEach(el => el.disabled = true);
+    document.querySelectorAll('.sheet-wrap input, .sheet-wrap textarea, .sheet-wrap button').forEach(el => el.disabled = true);
     setState('Nur-Lese-Zugriff');
   }
 }
-
-/* Universal-Login: Benutzername (z.B. "KSOB") wird zur Supabase-Mailadresse
-   ergänzt — gleiche Logik wie im OP-Plan (index.html). */
 const LOGIN_DOMAIN = 'mosafer-spine.de';
 async function agSignIn(){
-  let email=document.getElementById('agEmail').value.trim().toLowerCase();
-  if(email && !email.includes('@')) email = email + '@' + LOGIN_DOMAIN;
-  const pass =document.getElementById('agPass').value;
-  const err  =document.getElementById('authErr'); err.textContent='';
-  const { error } = await sb.auth.signInWithPassword({ email, password:pass });
-  if(error){ err.textContent='Anmeldung fehlgeschlagen: '+error.message; return; }
-  checkAuth();
+  let email = $('agEmail').value.trim().toLowerCase();
+  if(email && !email.includes('@')) email += '@' + LOGIN_DOMAIN;
+  const err = $('authErr'); err.textContent = '';
+  const { error } = await sb.auth.signInWithPassword({ email, password:$('agPass').value });
+  if(error){ err.textContent = 'Anmeldung fehlgeschlagen: ' + error.message; return; }
+  await checkAuth();
   ladeAusURL();
 }
-sb.auth.onAuthStateChange(()=>checkAuth());
-
-// ── SESSION-ROBUSTHEIT (gleicher Schutz wie index.html) ─────────────────────
-// JWT läuft nach ~1 h ab; in PWA / nach Ruhezustand pausiert der Auto-Refresh.
-// Beim Zurückkehren ins Fenster Refresh anstoßen; bei Auth-Fehler einmal Refresh
-// + Retry, danach ehrlich als Fehler behandeln (kein falsches „gespeichert").
+sb.auth.onAuthStateChange(() => checkAuth());
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') sb.auth.startAutoRefresh();
-  else sb.auth.stopAutoRefresh();
+  if(document.visibilityState === 'visible') sb.auth.startAutoRefresh(); else sb.auth.stopAutoRefresh();
 });
 function istAuthFehler(error){
   if(!error) return false;
-  const s = error.status || error.code;
-  const m = (error.message||'').toLowerCase();
+  const s = error.status || error.code, m = (error.message||'').toLowerCase();
   return s===401 || s==='PGRST301' || m.includes('jwt') || m.includes('expired') ||
          m.includes('row-level security') || m.includes('row level security');
 }
-// Führt eine Schreib-Operation aus; bei Auth-Fehler genau ein Refresh + Retry.
 async function schreibMit(opFn){
   let res = await opFn();
   if(res && res.error && istAuthFehler(res.error)){
@@ -628,511 +555,270 @@ async function schreibMit(opFn){
   return res;
 }
 
-/* ---------- Helpers ---------- */
-const g  = id => (document.getElementById(id)?.value ?? '').trim();
-const gc = id => !!document.getElementById(id)?.checked;
-const radio = name => document.querySelector(`input[name="${name}"]:checked`)?.value || '';
-const setV = (id,v)=>{ const el=document.getElementById(id); if(el) el.value = v ?? ''; };
-const setC = (id,v)=>{ const el=document.getElementById(id); if(el) el.checked = !!v; };
-const setR = (name,v)=>{ if(!v) return; const el=document.querySelector(`input[name="${name}"][value="${v}"]`); if(el) el.checked=true; };
-
-/* „Warteliste"-Dringlichkeit: OP-Datum/Uhrzeit sperren (Fall soll bewusst
-   terminlos bleiben) und Hinweis einblenden. Bei jeder Auswahländerung und nach
-   dem Laden eines Bogens aufrufen. */
-function syncWarteliste(){
-  const wl = radio('dring') === 'Warteliste';
-  ['f_opdatum','f_uhrzeit'].forEach(id=>{
-    const el = document.getElementById(id); if(!el) return;
-    el.disabled = wl;
-    el.style.opacity = wl ? '0.45' : '';
-    if(wl) el.value = '';
-  });
-  const h = document.getElementById('wlHint'); if(h) h.style.display = wl ? 'block' : 'none';
-}
-
-/* Empfänger für „Speichern & Versenden".
-   Funktionsadresse des Zentralen Belegungsmanagements Traunstein — belegt aus
-   den KSOB-Verteilern (OP-Kommission, Saalkontingente Q3/2026), noch nicht vom
-   ZBM selbst bestätigt. Ansprechpartnerin persönlich: Isabell Baumgartner,
-   Abteilungsleitung Belegungs-/Kapazitätsmanagement, Tel. 0861-705 2210,
-   isabell.baumgartner@kliniken-sob.de. Empfänger nur hier ändern. */
+/* ---------- Formular <-> Objekt ---------- */
+const g = id => (($(id)?.value) ?? '').trim();
+const gc = id => !!$(id)?.checked;
 const ZBM_MAIL = 'zentrales.belegungsmanagement.ts@kliniken-sob.de';
 
-/* Patient-Feld für OP-Plan: gleiche Konvention wie bestehende Einträge
-   -> "Nachname, Vorname (GebDat)". op_eingriffe ist auth-geschützt (RLS).
-   Wer stattdessen nur ein Kürzel im Kalender will, setzt PSEUDONYM = true. */
-const PSEUDONYM = false;
-function opPatientLabel(){
-  const name = g('p_name'); const gd = g('p_gebdat');
-  if(!name) return 'Patient';
-  if(!PSEUDONYM) return name + (gd? ' ('+gd+')' : '');
-  const parts = name.split(',').map(s=>s.trim());
-  const nach = (parts[0]||'').slice(0,3);
-  const vorInit = (parts[1]||'').charAt(0);
-  const kuerzel = nach + (nach?'.':'') + (vorInit? ', '+vorInit+'.' : '');
-  const jahr = (gd.match(/(\d{4})/)||[])[1] || '';
-  return (kuerzel + (jahr? ' · '+jahr : '')).trim();
-}
-
-/* Diagnostik-Kürzel für Notiz/OP-Plan */
-function diagnostikText(){
-  const t=[];
-  if(gc('d_roentgen')){ const s=['HWS','LWS','PAN'].filter(x=>gc('d_rx_'+x.toLowerCase())); t.push('Rö'+(s.length?' ('+s.join('/')+')':'')); }
-  if(gc('d_funktion')) t.push('Funktion'+(gc('d_bending')?'/Bending':''));
-  if(gc('d_traktion')) t.push('Traktionsaufnahme');
-  if(gc('d_ct'))       t.push('CT'+(gc('d_ct_nav')?' (Nav)':''));
-  if(gc('d_mrt')){ const s=[]; if(gc('d_mrt_navkopf'))s.push('Nav Kopf'); if(gc('d_mrt_funkt'))s.push('funkt.'); t.push('MRT'+(s.length?' ('+s.join('/')+')':'')); }
-  if(gc('d_infiltration')) t.push('Infiltration');
-  if(gc('d_myelo'))        t.push('Myelographie');
-  if(g('d_sonstiges'))     t.push(g('d_sonstiges'));
-  return t.join(', ');
-}
-
-/* Labor-Kürzel für Mail und OP-Plan-Notiz */
-function laborText(){
-  return [gc('lab_standard') ? 'Standard inkl. CRP' : '', g('lab_zusatz')].filter(Boolean).join(' + ');
-}
-
-/* Gerinnungs-/Absetz-Kürzel für die OP-Plan-Notiz */
-function absetzenText(){
-  if(gc('m_keine')) return 'Keine Medikamente';
-  const t=[];
-  const ger=(label,name,abId)=>{
-    const m=radio(name); if(!m) return;
-    if(m==='absetzen ab') t.push(label+' ab '+(g(abId)||'?'));
-    else t.push(label+' '+m);
-  };
-  ger('ASS','ass','m_ass_ab');
-  ger('Clopi/OAK','clopi','m_clopi_ab');
-  ger('Marcumar','marc','m_marc_ab');
-  if(gc('m_metformin')) t.push('Metformin absetzen');
-  if(gc('m_glp'))       t.push('GLP-1 absetzen');
-  if(gc('m_schrittmacher')) t.push('Schrittmacher');
-  if(g('m_sonstiges'))  t.push(g('m_sonstiges'));
-  return t.length? 'Gerinnung/Medikamente: '+t.join(', ') : '';
-}
-
-/* ---------- Formular <-> Objekt ---------- */
+/* Vollständiger Stand: Bogen-ID + alle Felder (Schlüssel = Feld-IDs, Datumsfelder TT.MM.JJJJ). */
 function collect(){
-  return {
-    id: currentId || ('AB'+Date.now()),
-    standort,
-    // Patient (Klarname – NUR in anmeldeboegen-Tabelle!)
-    p_name:g('p_name'), p_gebdat:g('p_gebdat'), p_geschlecht:g('p_geschlecht'),
-    p_fallnr:g('p_fallnr'), p_strasse:g('p_strasse'), p_ort:g('p_ort'),
-    p_kasse:g('p_kasse'), p_versnr:g('p_versnr'), p_kostentraeger:g('p_kostentraeger'),
-    p_bkat:g('p_bkat'), p_wunschtermin:g('p_wunschtermin'),
-    begleitperson:gc('c_begleitperson'), terminieren:gc('c_terminieren'),
-    // Eingriff
-    dringlichkeit:radio('dring'), nk_kategorie:g('f_nk'), diagnose:g('f_diagnose'), icd:g('f_icd'), ops_code:g('f_ops'),
-    op1_text:g('f_op1_text'), op2_text:g('f_op2_text'),
-    op_dauer:g('f_dauer'),
-    lagerung:radio('lagerung'), ionm_status:radio('ionm_req'), ionm:(radio('ionm_req')==='erforderlich'),
-    ab_single_shot:gc('ab_single'), ab_cefuroxim:gc('ab_cefu'), ab_antibiose_sonst:g('ab_sonst'),
-    implantat:g('f_implantat'), implantat_bestellen:gc('f_impl_best'), seite:g('f_seite'),
-    op_datum:g('f_opdatum'), uhrzeit:g('f_uhrzeit'),
-    blut_blutgruppe:gc('b_blutgruppe'), blut_ek:gc('b_ery'), blut_cellsaver:gc('b_cellsaver'),
-    icu_postop:gc('f_icu'),
-    lab_standard:gc('lab_standard'), lab_zusatz:g('lab_zusatz'),
-    // Aufnahme & Planung
-    aufnahmemodus:radio('aufn'), aoz_moeglich:gc('f_aoz'),
-    op_innerhalb_wert:g('f_innerhalb'), op_innerhalb_einheit:g('f_innerhalb_einheit'),
-    nicht_vor_tagen:g('f_nichtvor'), aufnahme_zeitpunkt:radio('aufnzeit'),
-    verweildauer_tage:g('f_verweil'), praeop_tage:g('f_praeop'), postop_tage:g('f_postop'),
-    unterbringung:radio('unterbr'),
-    // Reha
-    reha_art:radio('reha'),
-    reha_planen_ab:g('r_ab'), reha_wunschklinik:g('r_klinik'), sozialdienst_am:g('r_sozial'),
-    // Gerinnung & Medikamente
-    keine_medikamente:gc('m_keine'),
-    ass_modus:radio('ass'), ass_ab:g('m_ass_ab'),
-    clopi_modus:radio('clopi'), clopi_ab:g('m_clopi_ab'),
-    marcumar_modus:radio('marc'), marcumar_ab:g('m_marc_ab'),
-    ab_metformin:gc('m_metformin'), ab_glp:gc('m_glp'),
-    ab_schrittmacher:gc('m_schrittmacher'), ab_sonstiges:g('m_sonstiges'),
-    allergien:g('f_allergien'), praeop_abfuehren:gc('f_abfuehren'),
-    // Kinder / Konsile / Korsett
-    kind_narkose:gc('k_narkose'), kind_sedierung:gc('k_sedierung'),
-    korsett:radio('korsett'), korsett_sonstiges:g('korsett_sonst'),
-    // Diagnostik anfordern
-    d_roentgen:gc('d_roentgen'), d_rx_hws:gc('d_rx_hws'), d_rx_lws:gc('d_rx_lws'), d_rx_pan:gc('d_rx_pan'),
-    d_funktion:gc('d_funktion'), d_bending:gc('d_bending'), d_traktion:gc('d_traktion'),
-    d_ct:gc('d_ct'), d_ct_nav:gc('d_ct_nav'),
-    d_mrt:gc('d_mrt'), d_mrt_navkopf:gc('d_mrt_navkopf'), d_mrt_funkt:gc('d_mrt_funkt'),
-    d_infiltration:gc('d_infiltration'), d_myelo:gc('d_myelo'), d_sonstiges:g('d_sonstiges'),
-    // Befunde prästationär
-    bef_ro_status:radio('bef_ro'), bef_ro_geplant:g('bef_ro_geplant'), bef_ro_hz:g('bef_ro_hz'),
-    bef_ct_status:radio('bef_ct'), bef_ct_geplant:g('bef_ct_geplant'), bef_ct_hz:g('bef_ct_hz'),
-    bef_mrt_status:radio('bef_mrt'), bef_mrt_geplant:g('bef_mrt_geplant'), bef_mrt_hz:g('bef_mrt_hz'),
-    bef_sonst_label:g('bef_sonst_label'), bef_sonst_status:radio('bef_sonst'),
-    bef_sonst_geplant:g('bef_sonst_geplant'), bef_sonst_hz:g('bef_sonst_hz'),
-    // Fuss
-    notiz:g('f_notiz'), arzt:g('f_arzt'), arzt_tel:g('f_arzt_tel'), erstellt:g('f_erstellt'),
-    // ZBM
-    zbm_opv:g('z_opv'), zbm_opv_anae:g('z_opv_anae'), zbm_op_am:g('z_op_am'),
-    tel_pat:g('z_tel_pat'), tel_angeh:g('z_tel_angeh'), betreuer:g('z_betreuer')
-  };
+  return { id: currentId || ('AB'+Date.now()), standort, ...werte() };
 }
-
-function apply(b){
-  currentId=b.id;
-  setStandort(b.standort || 'traunstein');
-  setV('p_name',b.p_name); setV('p_gebdat',b.p_gebdat); setV('p_geschlecht',b.p_geschlecht);
-  setV('p_fallnr',b.p_fallnr); setV('p_strasse',b.p_strasse); setV('p_ort',b.p_ort);
-  setV('p_kasse',b.p_kasse); setV('p_versnr',b.p_versnr); setV('p_kostentraeger',b.p_kostentraeger);
-  setV('p_bkat',b.p_bkat); setV('p_wunschtermin',b.p_wunschtermin);
-  setC('c_begleitperson',b.begleitperson); setC('c_terminieren',b.terminieren);
-  setR('dring',b.dringlichkeit); setV('f_nk',b.nk_kategorie); syncWarteliste();
-  setV('f_diagnose',b.diagnose); setV('f_icd',b.icd); setV('f_ops',b.ops_code);
-  setV('f_op1_text',b.op1_text); setV('f_op2_text',b.op2_text);
-  setV('f_dauer',b.op_dauer);
-  setR('lagerung',b.lagerung);
-  // Altbestand ohne ionm_status: aus Boolean ableiten (true -> erforderlich; sonst offen lassen).
-  setR('ionm_req', b.ionm_status || (b.ionm ? 'erforderlich' : ''));
-  setC('ab_single',b.ab_single_shot); setC('ab_cefu',b.ab_cefuroxim); setV('ab_sonst',b.ab_antibiose_sonst);
-  setV('f_implantat',b.implantat); setC('f_impl_best',b.implantat_bestellen); setV('f_seite',b.seite);
-  setV('f_opdatum',b.op_datum); setV('f_uhrzeit',b.uhrzeit);
-  setC('b_blutgruppe',b.blut_blutgruppe); setC('b_ery',b.blut_ek); setC('b_cellsaver',b.blut_cellsaver);
-  setC('f_icu',b.icu_postop);
-  setC('lab_standard',b.lab_standard); setV('lab_zusatz',b.lab_zusatz);
-  setR('aufn',b.aufnahmemodus); setC('f_aoz',b.aoz_moeglich);
-  setV('f_innerhalb',b.op_innerhalb_wert); setV('f_innerhalb_einheit',b.op_innerhalb_einheit);
-  setV('f_nichtvor',b.nicht_vor_tagen); setR('aufnzeit',b.aufnahme_zeitpunkt);
-  setV('f_verweil',b.verweildauer_tage); setV('f_praeop',b.praeop_tage); setV('f_postop',b.postop_tage);
-  setR('unterbr',b.unterbringung);
-  setR('reha',b.reha_art);
-  setV('r_ab',b.reha_planen_ab); setV('r_klinik',b.reha_wunschklinik); setV('r_sozial',b.sozialdienst_am);
-  setC('m_keine',b.keine_medikamente);
-  setR('ass',b.ass_modus); setV('m_ass_ab',b.ass_ab);
-  setR('clopi',b.clopi_modus); setV('m_clopi_ab',b.clopi_ab);
-  setR('marc',b.marcumar_modus); setV('m_marc_ab',b.marcumar_ab);
-  setC('m_metformin',b.ab_metformin); setC('m_glp',b.ab_glp);
-  setC('m_schrittmacher',b.ab_schrittmacher); setV('m_sonstiges',b.ab_sonstiges);
-  setV('f_allergien',b.allergien); setC('f_abfuehren',b.praeop_abfuehren);
-  setC('k_narkose',b.kind_narkose); setC('k_sedierung',b.kind_sedierung);
-  setR('korsett',b.korsett); setV('korsett_sonst',b.korsett_sonstiges);
-  ['d_roentgen','d_rx_hws','d_rx_lws','d_rx_pan','d_funktion','d_bending','d_traktion','d_ct','d_ct_nav','d_mrt','d_mrt_navkopf','d_mrt_funkt','d_infiltration','d_myelo'].forEach(k=>setC(k,b[k]));
-  setV('d_sonstiges',b.d_sonstiges);
-  setR('bef_ro',b.bef_ro_status);   setV('bef_ro_geplant',b.bef_ro_geplant);   setV('bef_ro_hz',b.bef_ro_hz);
-  setR('bef_ct',b.bef_ct_status);   setV('bef_ct_geplant',b.bef_ct_geplant);   setV('bef_ct_hz',b.bef_ct_hz);
-  setR('bef_mrt',b.bef_mrt_status); setV('bef_mrt_geplant',b.bef_mrt_geplant); setV('bef_mrt_hz',b.bef_mrt_hz);
-  setV('bef_sonst_label',b.bef_sonst_label); setR('bef_sonst',b.bef_sonst_status);
-  setV('bef_sonst_geplant',b.bef_sonst_geplant); setV('bef_sonst_hz',b.bef_sonst_hz);
-  setV('f_notiz',b.notiz); setV('f_arzt',b.arzt); setV('f_arzt_tel',b.arzt_tel); setV('f_erstellt',b.erstellt);
-  setV('z_opv',b.zbm_opv); setV('z_opv_anae',b.zbm_opv_anae); setV('z_op_am',b.zbm_op_am);
-  setV('z_tel_pat',b.tel_pat); setV('z_tel_angeh',b.tel_angeh); setV('z_betreuer',b.betreuer);
+function setzeWerte(d){
+  form.reset();
+  form.querySelectorAll('input[id],textarea[id]').forEach(el => {
+    if(!(el.id in d)) return;
+    if(el.type === 'checkbox') el.checked = !!d[el.id]; else el.value = d[el.id] ?? '';
+  });
+  aufnahmeManuell = !!d.a_datum;
+  initFelder();
+}
+/* Altbogen (ohne `daten`): alte Spalten soweit möglich in die neuen Felder übernehmen. */
+function altbogenZuDaten(r){
+  const de = s => (/^\d{4}-\d{2}-\d{2}$/.test(s||'') ? isoDe(s) : (s||''));
+  const w = (r.p_geschlecht||'').toLowerCase();
+  const sf = (r.seite||'').toLowerCase();
+  const nk = {A:'nk_gruen', B:'nk_gelb', C:'nk_rot'}[r.nk_kategorie];
+  const d = {
+    p_name:r.p_name, p_gebdat:de(r.p_gebdat), p_w:w.startsWith('w'), p_m:w.startsWith('m'), p_ort:r.p_ort,
+    p_mobil:r.tel_pat, o_diagnose:r.diagnose, o_op1:[r.op1_text, r.op2_text].filter(Boolean).join(' + '),
+    f_implantat:r.implantat, o_snz:r.op_dauer, o_re:sf.startsWith('r'), o_li:sf.startsWith('l'),
+    l_ionm:!!r.ionm, a_opdatum:de(r.op_datum), kopf_opam:de(r.op_datum),
+    m_allergien:r.allergien, f_arzt:r.arzt || 'Dr. med. Mostafa Mosafer', f_tel:r.arzt_tel
+  };
+  if(nk) d[nk] = true;
+  return d;
 }
 
 /* ---------- Laden ---------- */
-function setState(txt){ document.getElementById('saveState').textContent=txt; }
-
 async function ladeBogen(id){
   setState('Lade …');
   const { data, error } = await sb.from('anmeldeboegen').select('*').eq('id', id).maybeSingle();
   if(error){ setState(''); alert('Bogen konnte nicht geladen werden:\n'+error.message); return; }
   if(!data){ setState(''); alert('Kein Anmeldebogen mit der ID '+id+' gefunden.'); return; }
-  apply(data);
-  setState('Geladen ✓');
+  currentId = data.id;
+  bogenUhrzeit = data.uhrzeit || '';
+  const neu = data.layout === LAYOUT && data.daten;
+  setzeWerte(neu ? data.daten : altbogenZuDaten(data));
+  setState(neu ? 'Geladen ✓' : 'Geladen ✓ — Altbogen: Felder soweit möglich übernommen, bitte prüfen');
 }
-
-/* URL-Parameter:
-   ?id=…      bestehenden Bogen laden (Bearbeiten/Drucken)
-   ?datum=…   neuer Bogen, OP-Datum vorbelegt   (Klick auf Tag im Kalender)
-   ?uhrzeit=… zusätzlich Uhrzeit vorbelegen     (Klick auf Stunden-Slot Wochenansicht)
-   Der Kalender legt keine Termine mehr selbst an — er öffnet diesen Bogen.
-   Deshalb ist der Bogen die einzige Eingabestelle; der OP-Plan-Eintrag
-   entsteht daraus in persist(). */
-/* Vorbelegung braucht keine Datenbank und darf deshalb nicht am Auth-Check
-   hängen — sonst steht der Nutzer nach dem Klick auf einen Tag vor einem
-   leeren Datum, wenn die Session gerade abgelaufen ist. */
-function vorbelegenAusURL(){
-  const q = new URLSearchParams(location.search);
-  if(q.get('id')) return;                       // bestehender Bogen -> ladeAusURL()
-  zielFallId = q.get('zielFallId') || null;      // Verknüpfung mit bestehendem Kalenderfall (s. Deklaration oben)
-  if(q.get('warteliste')){                       // bewusst terminlos -> Warteliste
-    setR('dring','Warteliste'); syncWarteliste();
-    setState('Neuer Fall für die Warteliste — wird ohne OP-Termin gespeichert.');
-    const el = document.getElementById('p_name'); if(el) el.focus();
-    return;
-  }
-  const datum = q.get('datum');
-  if(!datum){
-    // Verknüpfter, aber terminloser Kalenderfall (z.B. Warteliste-Altbestand ohne Bogen).
-    if(zielFallId){
-      setState('Neuer Bogen — wird mit bestehendem Kalenderfall verknüpft.');
-      const el = document.getElementById('p_name'); if(el) el.focus();
-    }
-    return;
-  }
-  setV('f_opdatum', datum);
-  setV('f_uhrzeit', q.get('uhrzeit') || '08:00');
-  setState((zielFallId ? 'Verknüpfter Bogen' : 'Neuer Bogen') + ' für den '+datum.split('-').reverse().join('.'));
-  const el = document.getElementById('p_name'); if(el) el.focus();
-}
-
-/* Bestehenden Bogen nachladen (nur mit Session, da DB-Zugriff). */
 async function ladeAusURL(){
   const id = new URLSearchParams(location.search).get('id');
   if(id) await ladeBogen(id);
 }
+/* Vorbelegung braucht keine Datenbank (Datum selbst setzt das Skript unter dem Formular). */
+function vorbelegenAusURL(){
+  const q = new URLSearchParams(location.search);
+  if(q.get('id')) return;
+  zielFallId = q.get('zielFallId') || null;
+  bogenUhrzeit = q.get('uhrzeit') || '';
+  if(q.get('warteliste')) setState('Neuer Fall für die Warteliste — wird ohne OP-Termin gespeichert.');
+  else if(/^\d{4}-\d{2}-\d{2}$/.test(q.get('datum')||'')) setState((zielFallId?'Verknüpfter Bogen':'Neuer Bogen')+' für den '+isoDe(q.get('datum')));
+  else if(zielFallId) setState('Neuer Bogen — wird mit bestehendem Kalenderfall verknüpft.');
+  $('p_name').focus();
+}
+
+/* ---------- Texte für OP-Plan-Notiz & Mail ---------- */
+function lagerungText(){
+  return [['l_bauch','Bauchlage'],['l_rueck','Rückenlage'],['l_sre','Seitenlage re'],['l_sli','Seitenlage li']]
+    .filter(([id]) => gc(id)).map(([,t]) => t).join(', ');
+}
+function seiteText(){ return gc('o_re') ? 'rechts' : gc('o_li') ? 'links' : ''; }
+function nkKategorie(){ return gc('nk_gruen') ? 'A' : gc('nk_gelb') ? 'B' : gc('nk_rot') ? 'C' : ''; }
+function diagnostikText(){
+  const t = [];
+  const sp = (lab, ids) => { const s = ids.filter(([id]) => gc(id)).map(([,n]) => n); if(s.length) t.push(lab+' ('+s.join('/')+')'); };
+  sp('Rö', [['d_hws','HWS'],['d_lws','LWS'],['d_pan','PAN']]);
+  if(gc('d_bend')) t.push('Bending'); if(gc('d_funk')) t.push('Funktion'); if(gc('d_trak')) t.push('Traktion');
+  sp('CT', [['d_ct_hws','HWS'],['d_ct_bws','BWS'],['d_ct_lws','LWS']]);
+  sp('MRT', [['d_mrt_hws','HWS'],['d_mrt_bws','BWS'],['d_mrt_lws','LWS']]);
+  if(gc('d_myelo')) t.push('Myelographie'); if(gc('d_infil')) t.push('diagn. Infiltration');
+  if(gc('d_narkose_std')) t.push('Narkoseabklärung nach Standard');
+  return t.join(', ');
+}
+function laborText(){
+  const t = [];
+  if(gc('d_bg')) t.push('BG inkl. AK');
+  if(gc('d_ekcb') || g('d_ek')) t.push('EK'+(g('d_ek')?' '+g('d_ek'):''));
+  if(gc('d_crp')) t.push('Standard inkl. CRP');
+  if(g('d_lab_frei')) t.push(g('d_lab_frei'));
+  return t.join(', ');
+}
+function medText(){
+  if(gc('m_keine')) return 'Keine Medikamente';
+  const t = [];
+  [['ASS','m_ass'],['Metformin','m_met'],['GLP-1','m_glp'],['OAK','m_oak']].forEach(([n,p]) => {
+    if(gc(p+'_j')) t.push(n+' absetzen'); else if(gc(p+'_n')) t.push(n+' weiter');
+  });
+  if(gc('m_marc_br')) t.push('Marcumar-Bridging');
+  if(gc('m_sm')) t.push('SM-Kontrolle'); if(gc('m_kard')) t.push('Kard.-Abklärung');
+  if(gc('m_abf_stat')) t.push('abführen stationär'); if(gc('m_abf_zh')) t.push('abführen zuhause');
+  if(g('m_sonst')) t.push(g('m_sonst'));
+  return t.length ? 'Gerinnung/Medikamente: '+t.join(', ') : '';
+}
+function aufnahmeText(){
+  const t = [];
+  if(gc('a_stat')) t.push('stationär'); if(gc('a_amb')) t.push('ambulant'); if(gc('a_br')) t.push('Behandlungsraum');
+  if(gc('a_optag')) t.push('am OP-Tag'); else if(gc('a_1tag')) t.push('1 Tag vor OP');
+  else if(gc('a_tagecb') && g('a_tage')) t.push(g('a_tage')+' Tage vor OP');
+  return t.join(' · ');
+}
+function rehaText(){
+  return [['r_keine','keine'],['r_ahb','AHB'],['r_6w','6 Wochen'],['r_12w','12 Wochen']].filter(([id]) => gc(id)).map(([,n]) => n).join(', ');
+}
+const opPatientLabel = () => g('p_name') ? g('p_name') + (g('p_gebdat') ? ' ('+g('p_gebdat')+')' : '') : 'Patient';
+const telefon = () => g('p_mobil') || g('p_fest');
 
 /* ---------- Speichern (Bogen + OP-Plan-Eintrag) ---------- */
-/* Gemeinsame Logik für „Speichern" und „Versenden":
-   Bogen -> Tabelle anmeldeboegen, OP-Plan-Eintrag -> op_eingriffe.
-   Rückgabe {ok, opMsg, bogen}; bei Abbruch/Fehler {ok:false}. */
 async function persist(){
   if(!(await checkAuth())) return {ok:false};
   if(!darfSchreiben()){ alert('Nur-Lese-Zugriff — Speichern ist mit diesem Konto nicht möglich.'); return {ok:false}; }
 
-  /* Pflichtfelder (Beschluss 2026-08-09): Name, Geb.-Datum, Diagnose,
-     Tel. Patient. Ohne diese vier kann das ZBM den Fall weder identifizieren
-     noch erreichen — und der Dubletten-/Adoptionsschutz oben in dieser
-     Funktion braucht ein Geb.-Datum, um zuverlässig statt gelegentlich zu
-     greifen. Durchgesetzt zentral hier, gilt also für "Speichern" UND
-     "Speichern & Versenden" gleichermaßen. */
-  const PFLICHT = [['p_name','Name, Vorname'], ['p_gebdat','Geb.-Datum'], ['f_diagnose','Diagnose'], ['z_tel_pat','Tel. Patient']];
+  /* Pflichtfelder: Name, Geb.-Datum, Diagnose, Telefon des Patienten (mobil ODER Festnetz). */
+  const PFLICHT = [['p_name','Name, Vorname'],['p_gebdat','Geburtsdatum'],['o_diagnose','Diagnose']];
   const fehlend = PFLICHT.filter(([id]) => !g(id));
+  if(!telefon()) fehlend.push(['p_mobil','Telefon mobil oder Festnetz']);
+  if(g('p_gebdat') && !deIso(g('p_gebdat'))) fehlend.push(['p_gebdat','Geburtsdatum (Format TT.MM.JJJJ)']);
   if(fehlend.length){
-    alert('Bitte folgende Pflichtfelder ausfüllen:\n– ' + fehlend.map(([,label])=>label).join('\n– '));
-    document.getElementById(fehlend[0][0])?.focus();
+    alert('Bitte folgende Pflichtfelder ausfüllen:\n– ' + fehlend.map(([,l]) => l).join('\n– '));
+    $(fehlend[0][0])?.focus();
     return {ok:false};
   }
-  const bogen = collect();
-  currentId = bogen.id;
+  const daten = collect();
+  currentId = daten.id;
+  const opDatumIso = deIso(g('a_opdatum')) || deIso(g('kopf_opam'));
   setState('Speichere …');
 
-  // 1) Vollständiger Bogen (Klarname) -> Tabelle anmeldeboegen
+  // 1) Bogen -> anmeldeboegen (Klarname nur hier). Alte Spalten bleiben befüllt, `daten` hält den vollen Stand.
+  const bogen = {
+    id: daten.id, standort, layout: LAYOUT, daten,
+    p_name: g('p_name'), p_gebdat: deIso(g('p_gebdat')), p_geschlecht: gc('p_w') ? 'w' : gc('p_m') ? 'm' : '',
+    p_ort: g('p_ort'), tel_pat: telefon(),
+    diagnose: g('o_diagnose'), op1_text: g('o_op1'), implantat: g('f_implantat'), seite: seiteText(),
+    op_dauer: g('o_snz'), lagerung: lagerungText(), ionm: gc('l_ionm'), nk_kategorie: nkKategorie(),
+    allergien: g('m_allergien'), arzt: g('f_arzt'), arzt_tel: g('f_tel'),
+    op_datum: opDatumIso, uhrzeit: bogenUhrzeit || '08:00', erstellt: new Date().toISOString().slice(0,10)
+  };
   const { error:e1 } = await schreibMit(() => sb.from('anmeldeboegen').upsert(bogen));
   if(e1){
     setState('');
-    if(istAuthFehler(e1)){
-      alert('Sitzung abgelaufen — bitte neu anmelden. Der Bogen wurde NICHT gespeichert.');
-      ROLLE=null; checkAuth();
-    } else {
-      alert('Fehler beim Speichern des Bogens:\n'+e1.message);
-    }
+    if(istAuthFehler(e1)){ alert('Sitzung abgelaufen — bitte neu anmelden. Der Bogen wurde NICHT gespeichert.'); ROLLE=null; checkAuth(); }
+    else alert('Fehler beim Speichern des Bogens:\n'+e1.message+(/column|daten|layout/i.test(e1.message) ? '\n\nHinweis: Wurde anmeldeboegen_v6.sql im Supabase SQL-Editor ausgeführt?' : ''));
     return {ok:false};
   }
 
-  // 2) OP-Plan-Eintrag -> op_eingriffe (via bogen_id fest verknüpft)
-  const notizTeile = [absetzenText(), diagnostikText()? 'Diagnostik: '+diagnostikText():'',
-                      laborText()? 'Labor: '+laborText():'',
-                      bogen.allergien? 'Allergien: '+bogen.allergien:'',
-                      bogen.icu_postop? 'ICU postop':'',
-                      bogen.verweildauer_tage? 'Verweildauer ca. '+bogen.verweildauer_tage+'d':'',
-                      bogen.notiz].filter(Boolean);
-  /* Feld-Ownership: Der Bogen besitzt die klinischen Felder (Patient, Diagnose,
-     Eingriff, Implantat, Dringlichkeit). Die Termin-Logistik (Saal, Status,
-     Anästhesieverfahren, Operateure) gehört dem Kalender und wird dort vom
-     Sekretariat gepflegt — die darf ein erneutes Speichern des Bogens NICHT
-     zurücksetzen. Früher schrieb persist() sie hart auf '' bzw. 'geplant';
-     ein bestätigter Fall mit Saal fiel damit auf „geplant, kein Saal" zurück. */
-  let vorhanden = (await sb.from('op_eingriffe').select('*')
-                       .eq('bogen_id', bogen.id).maybeSingle()).data
-                 || (await sb.from('op_eingriffe').select('*')
-                       .eq('id','op_'+bogen.id).maybeSingle()).data
-                 || null;
+  // 2) OP-Plan-Eintrag -> op_eingriffe (verknüpft über bogen_id)
+  const notizTeile = [ aufnahmeText() ? 'Aufnahme: '+aufnahmeText() : '', medText(),
+    diagnostikText() ? 'Diagnostik: '+diagnostikText() : '', laborText() ? 'Labor: '+laborText() : '',
+    g('m_allergien') ? 'Allergien: '+g('m_allergien') : '', gc('a_icu') ? 'ICU postop' : '',
+    g('a_vwd') ? 'Verweildauer ca. '+g('a_vwd')+'d' : '', rehaText() ? 'Reha: '+rehaText() : '',
+    gc('a_pkv') ? 'Privatversicherung' : '', gc('a_wla') ? 'Wahlleistung Arzt' : '', gc('a_begl') ? 'mit Begleitperson' : '' ].filter(Boolean);
 
+  let vorhanden = (await sb.from('op_eingriffe').select('*').eq('bogen_id', daten.id).maybeSingle()).data
+               || (await sb.from('op_eingriffe').select('*').eq('id','op_'+daten.id).maybeSingle()).data || null;
   let adoptiert = false;
-
-  /* Explizite Verknüpfung über den "Anlegen"-Link im Falldetail-Panel
-     (zielFallId, s. Deklaration oben) — geht der unscharfen Namens-/Datums-
-     Adoption unten vor: hier ist die Zielzeile exakt bekannt, kein Raten
-     nötig, funktioniert auch ganz ohne OP-Datum (Warteliste-Altfall).
-     Nur übernehmen, wenn die Zielzeile wirklich noch bogenlos ist — sonst
-     könnte ein zweimal geöffneter Link einen bereits verknüpften Bogen kapern. */
   if(!vorhanden && zielFallId){
     const { data: ziel } = await sb.from('op_eingriffe').select('*').eq('id', zielFallId).maybeSingle();
     if(ziel && !ziel.bogen_id){ vorhanden = ziel; adoptiert = true; }
   }
-
-  /* Dubletten-Schutz: Steht am selben Tag bereits ein Kalender-Fall zur selben
-     Person OHNE Bogen (z. B. direkt bestätigter Termin oder Altbestand), wird er
-     ADOPTIERT statt ein zweiter Eintrag angelegt. Sonst entsteht die Dublette
-     „Kalendereintrag (bestätigt, ohne Bogen) + Bogen-Eintrag (geplant)".
-     Abgleich über Datum + Name + Geburtsdatum (normalisiert, tolerant gegen
-     Label-Varianten wie „Name (GebDat)" vs. „Name geb am GebDat").
-     WICHTIG: Geburtsdatum ist PFLICHT für die Adoption. Ohne GebDat würde ein
-     reiner Namens-Substring fälschlich adoptieren können („Bauer, Anna" ⊂
-     „Bauer, Annabel"). Fehlt das GebDat, lieber KEINE Adoption (harmlose Dublette)
-     als eine falsche Patientenverknüpfung. Läuft nur, wenn zielFallId oben
-     nichts gefunden hat (!vorhanden weiterhin true). */
-  if(!vorhanden && bogen.op_datum && bogen.p_name && bogen.p_gebdat){
-    const { data: kand } = await sb.from('op_eingriffe').select('*').eq('datum', bogen.op_datum);
+  /* Dubletten-Schutz: gleicher Tag + Name + Geb.-Datum, bestehender Fall ohne Bogen -> adoptieren.
+     Geburtsdatum ist Pflicht für die Adoption (kein reiner Namensabgleich). */
+  if(!vorhanden && opDatumIso && g('p_name') && g('p_gebdat')){
+    const { data: kand } = await sb.from('op_eingriffe').select('*').eq('datum', opDatumIso);
     const norm = s => (s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-    const nName = norm(bogen.p_name), nGeb = norm(bogen.p_gebdat);
-    vorhanden = (nName && nGeb ? (kand||[]).find(o => !o.bogen_id
-                  && norm(o.patient).includes(nName)
-                  && norm(o.patient).includes(nGeb)) : null) || null;
+    const nName = norm(g('p_name')), nGeb = norm(g('p_gebdat')), nGebIso = norm(bogen.p_gebdat);
+    vorhanden = (kand||[]).find(o => !o.bogen_id && norm(o.patient).includes(nName)
+                  && (norm(o.patient).includes(nGeb) || norm(o.patient).includes(nGebIso))) || null;
     adoptiert = !!vorhanden;
   }
-
-  /* „Warteliste" als Dringlichkeit ist eine bewusste Terminlos-Ansage: der Fall
-     wird OHNE OP-Datum gespeichert (istWarteliste = o => !o.datum im OP-Plan) und
-     die Priorität neutral (elektiv) gesetzt — „Warteliste" ist keine Prioritätsstufe. */
-  const aufWarteliste = bogen.dringlichkeit === 'Warteliste';
+  /* Kein OP-Datum => terminloser Fall (Warteliste, istWarteliste = !o.datum). */
   const op = {
-    ...(vorhanden || {}),                       // Kalender-eigene Felder erhalten
-    id: vorhanden ? vorhanden.id : 'op_'+bogen.id,
-    bogen_id: bogen.id,
-    /* Datum/Uhrzeit: beim Adoptieren gewinnt der bereits terminierte Kalenderstand
-       (der bestätigte Slot), sonst der Bogen, solange er gefüllt ist.
-       WICHTIG: bogen.erstellt (Formular-/Unterschriftsdatum, standardmäßig auf
-       "heute" vorbelegt) darf hier NICHT als Fallback dienen — sonst bekommt
-       ein Fall ganz ohne echtes OP-Datum fälschlich "heute" als Kalender-Datum
-       und landet als Phantomtermin auf dem heutigen Tag statt (wie gewollt)
-       terminlos in der Warteliste (Fund 2026-08-10: Warteliste blieb leer). */
-    datum: aufWarteliste ? '' : (adoptiert ? (vorhanden.datum || bogen.op_datum) : (bogen.op_datum || (vorhanden && vorhanden.datum) || '')),
-    uhrzeit: aufWarteliste ? '' : (adoptiert ? (vorhanden.uhrzeit || bogen.uhrzeit || '08:00') : (bogen.uhrzeit || (vorhanden && vorhanden.uhrzeit) || '08:00')),
-    // Felder, die dem Bogen gehören
-    patient: opPatientLabel(),
-    diagnose: bogen.diagnose,
-    icd: bogen.icd,
-    ops_code: bogen.ops_code,
-    prozedur: [bogen.op1_text, bogen.op2_text].filter(Boolean).join(' + '),
-    seite: bogen.seite,
-    dauer: bogen.op_dauer || '',
-    implantate: bogen.implantat,
-    prioritaet: aufWarteliste ? 'elektiv' : (bogen.dringlichkeit||'Elektiv').toLowerCase(),
-    nk_kategorie: bogen.nk_kategorie || '',
-    monitoring: [bogen.lagerung? 'Lagerung: '+bogen.lagerung : '', bogen.ionm? 'IONM' : ''].filter(Boolean).join(' · '),
+    ...(vorhanden || {}),
+    id: vorhanden ? vorhanden.id : 'op_'+daten.id,
+    bogen_id: daten.id,
+    datum: adoptiert ? (vorhanden.datum || opDatumIso) : (opDatumIso || (vorhanden && vorhanden.datum) || ''),
+    uhrzeit: adoptiert ? (vorhanden.uhrzeit || bogen.uhrzeit) : (opDatumIso ? bogen.uhrzeit : ((vorhanden && vorhanden.uhrzeit) || '')),
+    patient: opPatientLabel(), diagnose: g('o_diagnose'), icd: vorhanden ? (vorhanden.icd||'') : '', ops_code: vorhanden ? (vorhanden.ops_code||'') : '',
+    prozedur: g('o_op1'), seite: seiteText(), dauer: g('o_snz'), implantate: g('f_implantat'),
+    prioritaet: vorhanden ? (vorhanden.prioritaet || 'elektiv') : 'elektiv',
+    nk_kategorie: nkKategorie(),
+    monitoring: [lagerungText() ? 'Lagerung: '+lagerungText() : '', gc('l_ionm') ? 'IONM' : '', gc('l_cell') ? 'Cell-Saver' : '', gc('l_ss') ? 'Single Shot' : ''].filter(Boolean).join(' · '),
     notiz: notizTeile.join(' · ')
   };
-  // Nur beim allerersten Anlegen vorbelegen — danach gehören sie dem Kalender.
-  if(!vorhanden){ op.status='geplant'; op.saal=''; op.anaesthesie=''; op.op1='Dr. Mosafer'; op.op2=''; }
+  if(!vorhanden){ op.status='geplant'; op.saal=''; op.anaesthesie=''; op.op1=g('o_operateur') || 'Dr. Mosafer'; op.op2=''; }
 
-  /* Eintrag IMMER anlegen, auch ohne OP-Datum — sonst existiert ein Fall ohne
-     Termin nirgends (weder Kalender noch Warteliste), obwohl der Bogen selbst
-     gespeichert ist. Ein leeres op.datum ist genau die Konvention, mit der
-     auch der CSV-Import (import.html) Warteliste-Fälle anlegt (istWarteliste
-     = o => !o.datum). */
-  let opMsg = '';
   const { error:e2 } = await schreibMit(() => sb.from('op_eingriffe').upsert(op));
-  /* Früher wurde e2 nur als „⚠"-Zeile an die Erfolgsmeldung gehängt und trotzdem
-     {ok:true} gemeldet — ein an der RLS/an abgelaufenem Token gescheiterter
-     Fall (typisch: Warteliste-Speichern auf stalem Token) sah damit wie
-     „gespeichert" aus, tauchte aber nie im OP-Plan auf. Jetzt harter Fehler. */
   if(e2){
     setState('');
-    if(istAuthFehler(e2)){
-      alert('Sitzung abgelaufen — bitte neu anmelden.\n\nDer Bogen wurde gespeichert, aber der Fall erscheint NICHT im OP-Plan/der Warteliste. Bitte nach dem Anmelden erneut speichern.');
-      ROLLE=null; checkAuth();
-    } else {
-      alert('OP-Plan-Eintrag konnte nicht gespeichert werden:\n'+e2.message+'\n\nDer Bogen wurde gespeichert, aber der Fall erscheint NICHT im OP-Plan/der Warteliste. Bitte erneut speichern.');
-    }
+    if(istAuthFehler(e2)){ alert('Sitzung abgelaufen — bitte neu anmelden.\n\nDer Bogen wurde gespeichert, aber der Fall erscheint NICHT im OP-Plan/der Warteliste. Bitte nach dem Anmelden erneut speichern.'); ROLLE=null; checkAuth(); }
+    else alert('OP-Plan-Eintrag konnte nicht gespeichert werden:\n'+e2.message+'\n\nDer Bogen wurde gespeichert, aber der Fall erscheint NICHT im OP-Plan/der Warteliste. Bitte erneut speichern.');
     return {ok:false, opMsg:'', bogen};
   }
-  // Erfolg: beim Adoptieren gewinnt der Kalender-Slot -> Bogen (PDF) angleichen.
-  if(adoptiert && (bogen.op_datum!==op.datum || bogen.uhrzeit!==op.uhrzeit)){
-    await sb.from('anmeldeboegen').update({op_datum:op.datum, uhrzeit:op.uhrzeit}).eq('id', bogen.id);
+  if(adoptiert && (bogen.op_datum !== op.datum || bogen.uhrzeit !== op.uhrzeit)){
+    await sb.from('anmeldeboegen').update({op_datum:op.datum, uhrzeit:op.uhrzeit}).eq('id', daten.id);
   }
-  opMsg = op.datum
-    ? '\n\nOP-Plan-Eintrag „'+op.patient+'" für '+op.datum
-        + (adoptiert ? ' mit bestehendem Termin verknüpft.' : (vorhanden ? ' aktualisiert.' : ' angelegt.'))
+  const opMsg = op.datum
+    ? '\n\nOP-Plan-Eintrag „'+op.patient+'" für '+isoDe(op.datum)+(adoptiert ? ' mit bestehendem Termin verknüpft.' : (vorhanden ? ' aktualisiert.' : ' angelegt.'))
     : '\n\nAls Warteliste-Fall angelegt (noch kein OP-Termin) — sichtbar im OP-Plan unter „Warteliste".';
   setState('Gespeichert ✓');
   return {ok:true, opMsg, bogen};
 }
-
 async function speichern(){
   const r = await persist();
   if(r.ok) alert('Anmeldebogen gespeichert.'+r.opMsg);
 }
 
-/* ---------- Drucken / PDF ---------- */
-function druckenPDF(){ window.print(); }
-
-/* Dateiname OHNE Klarname (Beschluss 2026-08-09): die Datei geht als Mail-
-   Anhang ans ZBM raus, der Dateiname selbst reist damit im Klartext durch
-   Mail-Header/-Logs eines fremden Verantwortlichen — anders als der reine
-   Ordnerinhalt. Schema: Initialen_YYYYMMDD_Anker.
-     - Initialen: 1. Buchstabe Nachname + 1. Buchstabe Vorname aus
-       "Nachname, Vorname". Fallback "XX" bei leerem/kommalosem Namen.
-     - Datum: OP-Datum, sonst Erstellungsdatum, sonst heute (YYYYMMDD).
-     - Anker: letzte 6 Ziffern der Bogen-ID (= Date.now() beim Anlegen) —
-       kein Personenbezug, aber praktisch kollisionsfrei: verhindert, dass
-       zwei Patienten mit gleichen Initialen am selben Tag sich gegenseitig
-       überschreiben. Da der Anker aus der ID DIESES Bogens stammt, ergibt
-       erneutes Sichern desselben Bogens wieder denselben Dateinamen
-       (gewolltes Selbst-Überschreiben, kein Fremd-Überschreiben).
-   Der Inhalt der Word-Datei behält weiterhin Klarname/Geb.-Datum — das
-   ZBM muss den Patienten zur Aufnahme identifizieren können. */
+/* ---------- Dateiname (ohne Klarnamen): Initialen_YYYYMMDD_Anker ---------- */
 function bogenInitialen(pName){
-  const teile = String(pName||'').split(',');
-  const nach = (teile[0]||'').trim().charAt(0);
-  const vor  = (teile[1]||'').trim().charAt(0);
-  const kuerzel = (nach+vor).toUpperCase();
-  return kuerzel || 'XX';
+  const t = String(pName||'').split(',');
+  return ((t[0]||'').trim().charAt(0) + (t[1]||'').trim().charAt(0)).toUpperCase() || 'XX';
 }
 function bogenDateiname(b){
-  const initialen = bogenInitialen(b.p_name);
-  const datRoh = b.op_datum || b.erstellt || new Date().toISOString().slice(0,10);
-  const datum = String(datRoh).replace(/-/g,'').slice(0,8) || '00000000';
+  const iso = deIso(b.a_opdatum) || deIso(b.kopf_opam) || new Date().toISOString().slice(0,10);
   const anker = String(b.id||'').replace(/\D/g,'').slice(-6) || '000000';
-  const roh = [initialen, datum, anker].join('_');
-  const sicher = roh.replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,'_');
-  return sicher + '.docx';
+  return [bogenInitialen(b.p_name), iso.replace(/-/g,'').slice(0,8) || '00000000', anker].join('_').replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,'_') + '.docx';
 }
 
-/* ---------- Ablage im Ordner "OP-Anmeldungen Traunstein" ----------
-   File System Access API (Chrome/PWA): Verzeichnis-Handle wird einmalig per
-   showDirectoryPicker() gewählt und in IndexedDB gemerkt. Die Schreib-
-   Berechtigung (readwrite) übersteht KEINEN App-Neustart (Chrome-Vorgabe) —
-   pro Sitzung ist daher einmal ein Bestätigungsklick nötig (requestPermission).
-   Deshalb: ordnerVorbereiten() direkt zu Beginn des Button-Klicks aufrufen,
-   VOR jedem langsamen await (z. B. Server-Call) — die User-Activation für
-   Ordnerdialog und Berechtigungsabfrage läuft nach wenigen Sekunden ab.
-   Fallback (Safari/Firefox, IndexedDB blockiert, Abbruch): normaler Download. */
+/* ---------- Ablage im Ordner „OP-Anmeldungen Traunstein" (File System Access API) ----------
+   Ordnerwahl + Schreibberechtigung direkt zu Beginn des Klicks (User-Activation).
+   Fallback (Safari/Firefox, Abbruch, Fehler): normaler Download. */
 const WORD_DIR_DB = 'opplan-word-export', WORD_DIR_STORE = 'handles', WORD_DIR_KEY = 'anmeldungen-traunstein';
-
 function idbOpen(){
-  return new Promise((resolve, reject)=>{
+  return new Promise((resolve, reject) => {
     const req = indexedDB.open(WORD_DIR_DB, 1);
     req.onupgradeneeded = () => req.result.createObjectStore(WORD_DIR_STORE);
-    req.onsuccess = () => resolve(req.result);
-    req.onerror   = () => reject(req.error);
+    req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error);
   });
 }
 async function idbGetHandle(){
   try{
     const db = await idbOpen();
-    return await new Promise((resolve)=>{
+    return await new Promise(resolve => {
       const tx = db.transaction(WORD_DIR_STORE,'readonly').objectStore(WORD_DIR_STORE).get(WORD_DIR_KEY);
-      tx.onsuccess = () => resolve(tx.result || null);
-      tx.onerror   = () => resolve(null);
+      tx.onsuccess = () => resolve(tx.result || null); tx.onerror = () => resolve(null);
     });
   }catch(e){ return null; }
 }
 async function idbSetHandle(handle){
   try{
     const db = await idbOpen();
-    await new Promise((resolve)=>{
+    await new Promise(resolve => {
       const tx = db.transaction(WORD_DIR_STORE,'readwrite').objectStore(WORD_DIR_STORE).put(handle, WORD_DIR_KEY);
       tx.onsuccess = () => resolve(); tx.onerror = () => resolve();
     });
-  }catch(e){ /* IndexedDB nicht verfügbar (z. B. privater Modus) -> nächstes Mal erneut fragen */ }
+  }catch(e){}
 }
-
 function downloadFallback(blob, dateiname){
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = dateiname;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = dateiname; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
-
-/* Ordnerwahl + Schreibberechtigung, solange die Klick-Aktivierung frisch ist.
-   Liefert { handle, grund }: handle = beschreibbarer Ordner oder null,
-   grund = Klartext, warum es keinen Ordner gibt (für die Fallback-Meldung). */
 async function ordnerVorbereiten(neuWaehlen){
-  if(!('showDirectoryPicker' in window)){
-    return { handle:null, grund:'Dieser Browser unterstützt die Ordner-Ablage nicht (bitte Chrome oder Edge verwenden).' };
-  }
+  if(!('showDirectoryPicker' in window)) return { handle:null, grund:'Dieser Browser unterstützt die Ordner-Ablage nicht (bitte Chrome oder Edge verwenden).' };
   try{
     let handle = neuWaehlen ? null : await idbGetHandle();
     if(!handle){
-      handle = await window.showDirectoryPicker({ id:'op-anmeldungen-traunstein', mode:'readwrite',
-        startIn:'desktop' });
+      handle = await window.showDirectoryPicker({ id:'op-anmeldungen-traunstein', mode:'readwrite', startIn:'desktop' });
       await idbSetHandle(handle);
     }
     let perm = await handle.queryPermission({ mode:'readwrite' });
@@ -1145,63 +831,38 @@ async function ordnerVorbereiten(neuWaehlen){
     return { handle:null, grund:'Der Ordner ist nicht zugreifbar ('+(err && err.message || err)+').' };
   }
 }
-
-/* Schreibt den Blob in den vorbereiteten Ordner. Gibt { ok, grund } zurück;
-   ok=false bedeutet: Fallback-Download lief, grund sagt warum. */
 async function sichereBogenDatei(blob, dateiname, ordner){
   if(!ordner || !ordner.handle){
     downloadFallback(blob, dateiname);
-    return { ok:false, grund: (ordner && ordner.grund) || 'Kein Zielordner verfügbar.' };
+    return { ok:false, grund:(ordner && ordner.grund) || 'Kein Zielordner verfügbar.' };
   }
   try{
-    const fileHandle = await ordner.handle.getFileHandle(dateiname, { create:true });
-    const writable = await fileHandle.createWritable();
-    try{
-      await writable.write(blob);
-    } finally {
-      await writable.close();
-    }
-    const gespeichert = await fileHandle.getFile();
-    if(gespeichert.size !== blob.size) throw new Error('Die Datei im Ordner ist unvollständig ('+gespeichert.size+' statt '+blob.size+' Byte).');
-    // Gegenprobe: Datei muss beim Auflisten des Ordners wirklich auftauchen.
+    const fh = await ordner.handle.getFileHandle(dateiname, { create:true });
+    const w = await fh.createWritable();
+    try{ await w.write(blob); } finally { await w.close(); }
+    const datei = await fh.getFile();
+    if(datei.size !== blob.size) throw new Error('Die Datei im Ordner ist unvollständig ('+datei.size+' statt '+blob.size+' Byte).');
     let anzahl = 0, gefunden = false;
     for await (const [n] of ordner.handle.entries()){ anzahl++; if(n === dateiname) gefunden = true; }
     if(!gefunden) throw new Error('Die Datei taucht beim Auflisten des Ordners nicht auf.');
-    return { ok:true, grund:'', name: ordner.handle.name, datei: dateiname, anzahl, groesse: gespeichert.size };
+    return { ok:true, grund:'', name:ordner.handle.name, datei:dateiname, anzahl, groesse:datei.size };
   }catch(err){
     console.warn('Ablage im Ordner fehlgeschlagen, Fallback-Download:', err);
-    // Ordner gelöscht/umbenannt/verschoben -> gemerkten Handle verwerfen,
-    // beim nächsten Klick wird der Ordner neu abgefragt.
     await idbSetHandle(null);
     downloadFallback(blob, dateiname);
     return { ok:false, grund:'Schreiben in den Ordner fehlgeschlagen ('+(err && err.message || err)+'). Bitte beim nächsten Mal den Ordner neu auswählen.' };
   }
 }
-
-/* Ordner bewusst neu wählen (z. B. wenn früher ein falscher Ordner gemerkt wurde).
-   Direkt aus dem Klick aufrufen. */
 async function ordnerWechseln(){
   const o = await ordnerVorbereiten(true);
-  if(o.handle){
-    setState('Zielordner: „'+o.name+'" — wird für die nächsten Dateien verwendet ✓');
-    alert('Zielordner ist jetzt: „'+o.name+'".');
-  } else {
-    alert('Ordner nicht geändert.\n\nGrund: '+o.grund);
-  }
+  if(o.handle){ setState('Zielordner: „'+o.name+'" ✓'); alert('Zielordner ist jetzt: „'+o.name+'".'); }
+  else alert('Ordner nicht geändert.\n\nGrund: '+o.grund);
 }
 
-/* Die Word-Datei entsteht NICHT mehr im Browser (baueWordHtml() war Word-HTML,
-   kein echtes OOXML und daher clientseitig nicht verschlüsselbar). Stattdessen
-   baut und verschlüsselt eine Supabase Edge Function das Dokument serverseitig
-   (echtes AES-256, Passwort liegt nur als Server-Secret ZBM_PASSWORT, nie im
-   Client/Repo) — der Browser bekommt ausschließlich die fertig verschlüsselten
-   Bytes. Es entsteht an keiner Stelle eine unverschlüsselte, versendbare Datei:
-   schlägt der Server-Call fehl, wird NICHTS gesichert (kein Klartext-Fallback),
-   das war die Ursache der wiederholten Versand-Vorfälle mit dem alten .doc-Weg. */
+/* Word-Datei: serverseitig gebaut UND AES-256-verschlüsselt (Edge Function, Passwort nur als
+   Server-Secret ZBM_PASSWORT). Schlägt der Call fehl, wird NICHTS gesichert — kein Klartext-Fallback. */
 async function wordSichern(){
-  /* Ordner + Berechtigung ZUERST: der Server-Call unten dauert und würde die
-     Klick-Aktivierung verbrauchen, die der Ordnerdialog braucht. */
-  const ordner = await ordnerVorbereiten();
+  const ordner = await ordnerVorbereiten();      // zuerst: braucht die frische Klick-Aktivierung
   const b = collect();
   const dateiname = bogenDateiname(b);
   setState('Verschlüsseltes Dokument wird erstellt …');
@@ -1209,12 +870,8 @@ async function wordSichern(){
   try{
     const { data:{ session } } = await sb.auth.getSession();
     resp = await fetch(SUPABASE_URL + '/functions/v1/verschluesselter-anmeldebogen', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': SUPABASE_ANON,
-        'Authorization': 'Bearer ' + (session?.access_token || SUPABASE_ANON),
-      },
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', 'apikey':SUPABASE_ANON, 'Authorization':'Bearer '+(session?.access_token || SUPABASE_ANON) },
       body: JSON.stringify({ b, standort }),
     });
   }catch(netErr){
@@ -1229,127 +886,78 @@ async function wordSichern(){
     alert('Die verschlüsselte Word-Datei konnte NICHT erstellt werden.\nEs wurde bewusst KEINE unverschlüsselte Datei erzeugt.\n\nFehler: '+msg);
     return;
   }
-  const blob = await resp.blob();
-  const res = await sichereBogenDatei(blob, dateiname, ordner);
+  const res = await sichereBogenDatei(await resp.blob(), dateiname, ordner);
   if(res.ok){
     setState('Verschlüsselte Word-Datei in Ordner „'+res.name+'" gesichert ✓');
-    alert('Datei gesichert ✓\n\nDatei:  '+res.datei+'\nOrdner: '+res.name+'\n('+res.anzahl+' Dateien im Ordner, '+Math.round(res.groesse/1024)+' KB)\n\nIst das nicht der gewünschte Ordner (z. B. „OP ANMELDUNGEN TS"), im Fenster „📁 Ordner wechseln" klicken.');
+    alert('Datei gesichert ✓\n\nDatei:  '+res.datei+'\nOrdner: '+res.name+'\n('+res.anzahl+' Dateien im Ordner, '+Math.round(res.groesse/1024)+' KB)\n\nIst das nicht der gewünschte Ordner, im Fenster „📁 Ordner wechseln" klicken.');
   } else {
     setState('⚠ Datei liegt im Downloads-Ordner, NICHT in „OP-Anmeldungen Traunstein"');
-    alert('Die verschlüsselte Word-Datei wurde NICHT im Ordner „OP-Anmeldungen Traunstein" abgelegt, sondern als normaler Download gespeichert (Downloads-Ordner des Browsers).\n\nGrund: '+res.grund+'\n\nBitte die Datei von dort in den Ordner verschieben.');
+    alert('Die verschlüsselte Word-Datei wurde NICHT im Ordner „OP-Anmeldungen Traunstein" abgelegt, sondern als normaler Download gespeichert.\n\nGrund: '+res.grund+'\n\nBitte die Datei von dort in den Ordner verschieben.');
   }
 }
 
-/* ---------- Versenden ----------
-   Ablauf: SPEICHERN → dann Versand-Panel → Word-Datei/Mail per eigenem Klick.
-
-   Früher lief es umgekehrt (erst mailto, dann print(), zuletzt persist()),
-   weil mailto eine frische User-Activation braucht. Das war fragil: sobald
-   die Mail-App den Fokus übernahm oder location.href die Seite entlud, kam
-   persist() nicht mehr durch — der Bogen war als PDF da, aber weder in der
-   Datenbank noch im OP-Plan. Ein verlorener Mail-Entwurf ist harmlos, ein
-   verlorener Bogen nicht. Deshalb hat das Speichern jetzt Vorrang, und die
-   Buttons im Panel liefern die frische Activation für mailto und print(). */
+/* ---------- Versenden: erst SPEICHERN, dann Panel (frische Klicks für Datei/Mail) ---------- */
 async function versenden(){
   const r = await persist();
-  if(!r.ok) return;                       // Fehler hat persist() bereits gemeldet
-  document.getElementById('versandInfo').textContent =
-    'Der Bogen ist in der Datenbank.' + (r.opMsg||'').replace(/\n+/g,' ');
-  document.getElementById('versandOverlay').style.display='flex';
+  if(!r.ok) return;
+  $('versandInfo').textContent = 'Der Bogen ist in der Datenbank.' + (r.opMsg||'').replace(/\n+/g,' ');
+  $('versandOverlay').style.display = 'flex';
   setState('Gespeichert ✓ — bereit zum Versand');
 }
+function schliesseVersand(){ $('versandOverlay').style.display = 'none'; }
 
-function schliesseVersand(){ document.getElementById('versandOverlay').style.display='none'; }
-
-/* Mail-Entwurf ans ZBM öffnen. Wird aus dem Versand-Panel per Klick gerufen,
-   die User-Activation ist also frisch. */
 function mailOeffnen(){
-  /* Versand-Zeitstempel setzen — OHNE await. Ein await hier würde die
-     synchrone Ausführung verlassen und die transiente User-Activation
-     verbrauchen, die window.open() weiter unten im PWA-Standalone-Zweig
-     braucht (die Activation läuft nach wenigen Sekunden ab; ein
-     Supabase-Roundtrip davor reißt sie fast sicher). Deshalb: Updates
-     nur anstoßen (supabase-js dispatcht sofort), mailto/window.open
-     bleibt synchron direkt im selben Klick-Handler.
-     Bewusst NICHT Teil von collect()/persist() — sonst würde jedes
-     normale "💾 Speichern" (ohne Versand) den Zeitstempel überschreiben.
-     Bekannte Einschränkung: bildet nur "Mail-Entwurf geöffnet" ab, nicht
-     "Mail zugestellt" (gleiche Grenze wie beim mailto-Anhang selbst). Bei
-     Rolle "planer" + bereits bestätigtem Fall lehnt die RLS das
-     op_eingriffe-Update ab (planer darf bestätigte Fälle nicht ändern) —
-     das Badge bleibt dann aus, der anmeldeboegen-Zeitstempel wird trotzdem
-     gesetzt; kein Fehlverhalten, nur eine bekannte Lücke für diesen Fall. */
+  /* Versand-Zeitstempel OHNE await (User-Activation für window.open bleibt erhalten);
+     bildet nur „Mail-Entwurf geöffnet" ab. */
   if(currentId){
     const jetzt = new Date().toISOString();
-    sb.from('anmeldeboegen').update({versendet_am: jetzt}).eq('id', currentId)
-      .then(({error})=>{ if(error) console.warn('versendet_am (anmeldeboegen) nicht gesetzt:', error.message); });
-    sb.from('op_eingriffe').update({bogen_versendet_am: jetzt}).eq('bogen_id', currentId)
-      .then(({error})=>{ if(error) console.warn('bogen_versendet_am (op_eingriffe) nicht gesetzt:', error.message); });
+    sb.from('anmeldeboegen').update({versendet_am:jetzt}).eq('id', currentId)
+      .then(({error}) => { if(error) console.warn('versendet_am nicht gesetzt:', error.message); });
+    sb.from('op_eingriffe').update({bogen_versendet_am:jetzt}).eq('bogen_id', currentId)
+      .then(({error}) => { if(error) console.warn('bogen_versendet_am nicht gesetzt:', error.message); });
   }
-
-  const b = collect();
-  const L=[];
-  L.push(standort==='traunstein' ? 'SPRECHSTUNDENANFORDERUNG WIRBELSÄULENCHIRURGIE' : 'ANMELDEBOGEN WIRBELSÄULENCHIRURGIE');
-  L.push('');
-  L.push('Patientendaten (Name, Geb.-Datum, Kasse, Vers.-Nr.) siehe verschlüsselte Word-Datei im Anhang. Passwort liegt separat vor.');
-  L.push('');
-  L.push('Dringlichkeit: '+(b.dringlichkeit||'-'));
-  L.push('Diagnose: '+(b.diagnose||'-'));
-  L.push('Operation: '+[b.op1_text,b.op2_text].filter(Boolean).join(' + '));
-  if(b.lagerung)  L.push('Lagerung: '+b.lagerung);
-  if(b.ionm_status==='erforderlich' || (!b.ionm_status && b.ionm)) L.push('Neuromonitoring: IONM erforderlich');
-  else if(b.ionm_status==='nicht_erforderlich') L.push('Neuromonitoring: kein IONM erforderlich');
-  if(b.op_dauer)  L.push('OP-Dauer: ca. '+b.op_dauer+' min');
-  if(b.implantat) L.push('Implantat: '+b.implantat+(b.implantat_bestellen?' (muss bestellt werden → sep. Bogen)':''));
-  if(b.op_datum)  L.push('OP-Datum: '+b.op_datum+(b.uhrzeit?' '+b.uhrzeit:''));
-  if(b.aufnahmemodus) L.push('Aufnahme: '+b.aufnahmemodus+(b.aufnahme_zeitpunkt?' · '+b.aufnahme_zeitpunkt:''));
-  if(b.verweildauer_tage) L.push('Verweildauer: ca. '+b.verweildauer_tage+' Tage');
-  if(b.reha_art) L.push('Reha: '+b.reha_art+(b.reha_wunschklinik?' · '+b.reha_wunschklinik:''));
-  const dg=diagnostikText(); if(dg) L.push('Diagnostik: '+dg);
-  const lab=laborText();     if(lab) L.push('Labor: '+lab);
-  const ab=absetzenText();   if(ab) L.push(ab);
-  if(b.allergien) L.push('Allergien: '+b.allergien);
-  if(b.notiz) L.push('Bemerkung: '+b.notiz);
-  L.push('');
-  L.push('Anordnender Arzt: '+b.arzt+(b.arzt_tel?'  ·  Tel. '+b.arzt_tel:''));
-  L.push('');
+  const L = [];
+  L.push('ANMELDUNG SKOLIOSENCHIRURGIE'); L.push('');
+  L.push('Patientendaten (Name, Geb.-Datum, Kontakt) siehe verschlüsselte Word-Datei im Anhang. Passwort liegt separat vor.'); L.push('');
+  L.push('Diagnose: '+(g('o_diagnose')||'-'));
+  L.push('Operation: '+(g('o_op1')||'-'));
+  if(seiteText()) L.push('Seite: '+seiteText());
+  if(lagerungText()) L.push('Lagerung: '+lagerungText());
+  if(gc('l_ionm')) L.push('Neuromonitoring: IONM erforderlich');
+  if(gc('l_cell')) L.push('Cell-Saver: ja');
+  if(g('o_snz')) L.push('SNZ: ca. '+g('o_snz')+' min');
+  if(g('f_implantat')) L.push('Implantat: '+g('f_implantat'));
+  if(g('a_opdatum')) L.push('OP-Datum: '+g('a_opdatum'));
+  if(aufnahmeText()) L.push('Aufnahme: '+aufnahmeText()+(g('a_datum') ? ' ('+g('a_datum')+')' : ''));
+  if(g('a_vwd')) L.push('Verweildauer: ca. '+g('a_vwd')+' Tage');
+  if(rehaText()) L.push('Reha: '+rehaText());
+  if(diagnostikText()) L.push('Diagnostik: '+diagnostikText());
+  if(laborText()) L.push('Labor: '+laborText());
+  if(medText()) L.push(medText());
+  if(g('m_allergien')) L.push('Allergien: '+g('m_allergien'));
+  L.push(''); L.push('Anordnender Arzt: '+g('f_arzt')+(g('f_tel') ? '  ·  Tel. '+g('f_tel') : '')); L.push('');
   L.push('(Hinweis: Bitte die eben gesicherte verschlüsselte Word-Datei an diese Mail anhängen.)');
-  const subj=(standort==='traunstein'?'Sprechstundenanforderung Wirbelsäulenchirurgie':'Anmeldebogen Wirbelsäulenchirurgie')+(b.op_datum?' · OP '+b.op_datum:'');
-
-  /* In der installierten App (PWA, display-mode standalone) verschluckt Chrome
-     location.href='mailto:' still, wenn der mailto-Handler ein Web-Mailer ist
-     (z. B. Strato-Webmail) — dann via window.open an den Browser durchreichen.
-     Kein window.print() mehr an dieser Stelle: das PDF sichert der Nutzer über
-     den eigenen Button im Panel, sonst überlagern sich die Dialoge. */
-  const mailtoUrl='mailto:'+ZBM_MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(L.join('\n'));
+  const subj = 'Anmeldung Skoliosenchirurgie'+(g('a_opdatum') ? ' · OP '+g('a_opdatum') : '');
+  const url = 'mailto:'+ZBM_MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(L.join('\n'));
   if(window.matchMedia('(display-mode: standalone)').matches){
-    const w=window.open(mailtoUrl,'_blank');
-    if(!w) location.href=mailtoUrl;         // Popup blockiert -> letzter Versuch
-    else setTimeout(()=>{ try{ w.close(); }catch(e){} }, 1500);
-  } else {
-    location.href=mailtoUrl;
-  }
+    const w = window.open(url,'_blank');
+    if(!w) location.href = url; else setTimeout(() => { try{ w.close(); }catch(e){} }, 1500);
+  } else location.href = url;
   setState('Mail-Entwurf geöffnet');
 }
 
-/* ---------- Neuer Bogen ---------- */
-function neuerBogen(){
+/* ---------- Neuer Bogen (überschreibt die Demo-Variante oben) ---------- */
+neuerBogen = function(){
   if(!darfSchreiben()) return;
   if(!confirm('Neuen leeren Bogen beginnen? Nicht gespeicherte Eingaben gehen verloren.')) return;
-  document.getElementById('bogen').reset();
-  currentId=null;
+  form.reset(); initFelder();
+  currentId = null; zielFallId = null; bogenUhrzeit = ''; aufnahmeManuell = false;
   history.replaceState(null,'',location.pathname);
-  document.querySelector('input[name="dring"][value="Elektiv"]').checked=true;
-  setV('f_arzt','Dr. med. Mostafa Mosafer');
-  setV('f_erstellt', new Date().toISOString().slice(0,10));
-  setStandort(standort);
   setState('');
-}
+};
 
 /* ---------- Init ---------- */
 (async function(){
-  setStandort('traunstein');
-  setV('f_erstellt', new Date().toISOString().slice(0,10));
   vorbelegenAusURL();
   if(await checkAuth()) await ladeAusURL();
 })();
